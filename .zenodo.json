@@ -1,0 +1,42 @@
+{
+  "title": "Uniform Polynomial Twists of Two-Point Multiplicative Correlations, Quantitative Affine-Form Decay, and Disjointness for Continuous Skew Products",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-12",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>For a fixed positive shift and a fixed degree bound, we bound ordinary two-point correlations of arbitrary 1-bounded multiplicative functions against real polynomial phases. A large correlation forces simultaneous rational approximation of all nonconstant coefficients. A finite-scale bound in terms of truncated pretentious distance yields cancellation for a fixed strongly aperiodic factor, uniformly over the other multiplicative function and the polynomial.</p><p>For two fixed nonproportional integer affine forms with positive slopes, a Möbius or Liouville factor gives a bound of order X(log X)<sup>−c<sub>k</sub></sup> with an explicit positive rational exponent depending only on the degree bound k. Every fixed strongly aperiodic factor gives o(X) with the same uniformity. The proof combines a long trace over prime divisors, separate centering in several prime ranges, a fourth moment for reciprocal powers on additive rectangles, and short exponential sums.</p><p>For continuous extensions of unipotent affine maps on compact metrizable abelian groups, sublinear growth of the number of orbit balls covering each fiber, uniformly at every fixed resolution, implies zero topological entropy and uniform disjointness from every fixed strongly aperiodic multiplicative function. A second moment over fiber covers gives simultaneous uniformity in the rotation vector and the initial point for each fixed continuous torus translation cocycle.</p>",
+  "keywords": [
+    "analytic number theory",
+    "Chowla conjecture",
+    "Elliott conjecture",
+    "multiplicative functions",
+    "polynomial twists",
+    "Sarnak conjecture",
+    "Möbius disjointness",
+    "unipotent skew products"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/uniform-polynomial-chowla-general-multiplicative",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25114875",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ]
+}

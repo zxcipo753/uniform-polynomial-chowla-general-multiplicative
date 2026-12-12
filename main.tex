@@ -1,0 +1,1901 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdfauthor={Peiwei Wu, Qian Peng},
+  pdftitle={Uniform Polynomial Twists of Two-Point Multiplicative Correlations, Quantitative Affine-Form Decay, and Disjointness for Continuous Skew Products}
+}
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\setlist[enumerate]{leftmargin=*,label=\textup{(\roman*)},itemsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\QQ}{\mathcal{Q}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\VI}{\mathcal{V}_I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\wmin}{w_{\min}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\dist}{dist}
+
+\title{Uniform Polynomial Twists of Two-Point Multiplicative Correlations, Quantitative Affine-Form Decay, and Disjointness for Continuous Skew Products}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the ordinary two-point correlation of a fixed strongly
+aperiodic multiplicative function with any $1$-bounded multiplicative
+function tends to zero uniformly in the second function and in all real
+polynomial twists of bounded degree. For the M\"obius and Liouville
+functions we obtain an explicit power of the logarithm on every fixed
+pair of nonproportional affine forms. For arbitrary pairs, a large
+correlation forces simultaneous rational approximation of the
+nonconstant coefficients. The proof combines a long trace on a
+divisibility graph with a fourth moment over additive rectangles.
+We deduce uniform multiplicative disjointness for extensions of
+unipotent affine systems with sublinear fiber covering numbers.
+For a fixed continuous torus cocycle the uniformity includes the
+rotation vector.
+\end{abstract}
+
+\section{The estimates and their mechanism}\label{sec:intro}
+
+Can a polynomial phase detect a correlation that vanishes on every
+fixed arithmetic progression? For a general bounded sequence the answer
+is yes. The sequence $e(-\sqrt{2}\,n^2)$ has mean zero on each such
+progression by Lemma~\ref{lem:weyl} below, yet a quadratic twist
+makes it identically one. For the
+product $f(n)g(n+h)$ of two multiplicative functions we show that the
+answer is no, even when we choose the polynomial anew at every length.
+The point is to locate a large correlation at a \emph{single} length.
+This also allows the two functions to vary.
+
+Write $e(x)=\exp(2\pi i x)$, $\TT=\RR/\ZZ$ and
+$\|x\|=\dist(x,\ZZ)$. All logarithms are natural. Our multiplicative
+functions are complex valued, of modulus at most one, and satisfy
+$f(mn)=f(m)f(n)$ for coprime positive integers. We may set aside the
+identically zero function, for which every correlation vanishes.
+For $X\ge3$ and $Q,T\ge1$ put
+\[
+ M_f(X;Q,T)=
+ \min_{1\le q\le Q}\ \min_{\chi\bmod q}\ \inf_{|u|\le T}
+ \sum_{p\le X}\frac{1-\operatorname{Re}
+       (f(p)\overline{\chi(p)}p^{-iu})}{p}.
+\]
+Here $p$ runs over primes and $\chi$ over Dirichlet characters, including
+the character of modulus one. This is a minimum of squared pretentious
+distances. We call $f$ \emph{strongly aperiodic} if
+$M_f(X;Q,X)\to\infty$ for every fixed $Q$.
+
+Fix integers $h,k\ge1$. For $P(n)=\theta_0+\sum_{j=1}^k\theta_j n^j$
+with real coefficients, allowing leading zeros, define
+\[
+ \begin{aligned}
+ S_X(f,g;P,h)&=\frac1X\sum_{1\le n\le X}f(n)g(n+h)e(P(n)),\\
+ \HH_X(P)&=\min_{b\in\NN}
+ \max\left\{b,\max_{1\le j\le k}X^j\|b\theta_j\|\right\}.
+ \end{aligned}
+\]
+We take $\NN=\{1,2,\ldots\}$. The first entry of the maximum ensures
+that the minimum is attained. We use the following rational constants.
+\begin{equation}\label{eq:constants}
+\begin{aligned}
+ &\rho=2^{-36},\qquad \sigma=10^{-5},\qquad A_1=E_1=1,\\
+ &A_j=100jA_{j-1},\qquad E_j=A_j+(2A_j+2)E_{j-1}\quad(j\ge2),\\
+ &\delta_k=\frac{1}{16k(2k+1)},\qquad G_k=\frac{2E_k+4}{\delta_k},\\
+ &B_k=2^kG_k+E_k+6,\qquad c_k=\frac{\rho\sigma}{B_k}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Finite-scale bounds]\label{thm:finite}
+Let $2\le R\le\log X$ and put
+\[
+ T_R=X\exp(R^{1/50}),\qquad
+ Q_R=\min\{(\log T_R)^{1/125},R^{3/50}\}.
+\]
+Both functions and all the coefficients may depend on $X$.
+\begin{enumerate}
+\item If $\HH_X(P)>R^{B_k}$, then
+$|S_X(f,g;P,h)|\ll_{k,h}R^{-\rho}$ for every pair $f,g$.
+\item If $\max\{M_f(X;Q_R,T_R),M_g(X;Q_R,T_R)\}\ge(\log R)/10$, then
+\begin{equation}\label{eq:uniform}
+ \sup_{\deg P\le k}|S_X(f,g;P,h)|\ll_{k,h}R^{-c_k}.
+\end{equation}
+For $\HH_X(P)\le R^\sigma$ the bound improves to $O_{k,h}(R^{-\rho})$.
+\end{enumerate}
+In particular, for $L=\log X\ge2$ and
+$m=\max\{M_f(X;Q_L,T_L),M_g(X;Q_L,T_L)\}$ one has
+\begin{equation}\label{eq:coarse}
+ \sup_{\deg P\le k}|S_X(f,g;P,h)|
+ \ll_{k,h} L^{-c_k}+\exp(-10c_k m).
+\end{equation}
+For every fixed strongly aperiodic $f$,
+\begin{equation}\label{eq:limit}
+ \lim_{X\to\infty}\ \sup_g\ \sup_{\deg P\le k}|S_X(f,g;P,h)|=0.
+\end{equation}
+The same limit holds with $f$ and $g$ interchanged.
+\end{theorem}
+
+The infimum of the bounds over admissible $R$ is available together
+with the trivial bound $1$. Indeed, to deduce \eqref{eq:coarse} from
+\eqref{eq:uniform}, take $R=\min\{L,\exp(10m)\}$. Decreasing $R$
+shrinks the test family, so the distance hypothesis holds if $R\ge2$.
+For $R<2$ the trivial bound suffices. For \eqref{eq:limit}, first
+\emph{fix} $R$. Restricting the prime sum at $T_R$ to $p\le X$ costs
+at most $2\sum_{X<p\le T_R}1/p=o(1)$ by Mertens' theorem. Since
+$Q_R\le R^{3/50}$, strong aperiodicity at $T_R$ now gives the hypothesis
+of part~(ii) for all sufficiently large $X$. Let $R$ tend to infinity.
+
+Likewise part~(i) gives cancellation whenever $\HH_X(P)\to\infty$.
+If the modulus of a correlation stays bounded below along a sequence,
+take $R$ large and fixed. The height is then bounded. Passing to a
+subsequence fixes a denominator and the rational centers of all
+nonconstant coefficients modulo one, with errors $O(X^{-j})$ in
+degree $j$. Irrationality alone says little for moving coefficients.
+For instance $e(\sqrt{2}\,n/X^2)$ tends uniformly to one on $[1,X]$.
+
+\begin{theorem}[Affine forms]\label{thm:affine}
+Let $L_i(n)=a_i n+b_i$ for fixed integers $a_i\ge1$, $b_i\in\ZZ$
+with $a_1b_2-a_2b_1\ne0$. Omit terms with a nonpositive argument.
+For $u\in\{\mu,\lambda\}$,
+\begin{equation}\label{eq:affine}
+ \sup_g\ \sup_{\deg P\le k}
+ \left|\sum_{1\le n\le X} u(L_1(n))g(L_2(n))e(P(n))\right|
+ \ll_{a_i,b_i,k} X(\log X)^{-c_k}.
+\end{equation}
+For any fixed strongly aperiodic $f$ in place of $u$, the left side
+is $o(X)$. Either form may carry the distinguished factor.
+\end{theorem}
+
+Here $\mu$ is the M\"obius function and $\lambda(n)=(-1)^{\Omega(n)}$,
+where $\Omega$ counts prime factors with multiplicity. For example,
+\[
+ c_1=\frac{1}{4006345493708800000},\qquad
+ c_2=\frac{1}{5317018329599180800000}.
+\]
+Use $c_1$ also for constant phases. The size of these exponents reflects
+a change of scale between rational approximation and short sums.
+
+For a continuous map $T$ on a compact metric space $(Z,d)$, set
+$d_H(z,z')=\max_{0\le j<H} d(T^jz,T^jz')$ for $H\ge1$. Write
+$N(E,d_H,\eps)$ for the least number of open $d_H$-balls of radius
+$\eps$ covering $E$, with centers anywhere in $Z$.
+
+\begin{theorem}[Extensions of unipotent affine systems]\label{thm:dyn}
+Let $\pi\colon Z\to Y$ be a continuous surjection onto a compact
+metrizable abelian group and let $\pi T=S\pi$, where $Sy=Ay+b$
+and $A$ is a continuous endomorphism with $(A-I)^r=0$ for some
+$r\ge1$. Suppose that for each $\eps>0$,
+\[
+ m_H(\eps)=\sup_{y\in Y} N(\pi^{-1}(y),d_H,\eps)=o(H).
+\]
+Then $T$ has zero topological entropy. For every $F\in C(Z)$ and every
+fixed strongly aperiodic $f$,
+\begin{equation}\label{eq:disj}
+ \lim_{N\to\infty}\sup_{z\in Z}
+ \left|\frac1N\sum_{n=1}^N f(n)F(T^nz)\right|=0.
+\end{equation}
+In particular, for each continuous $\phi\colon\TT^d\to\TT^s$ and
+$T_\alpha(x,y)=(x+\alpha,y+\phi(x))$, the limit is uniform
+simultaneously in $\alpha,x,y$. The cocycle may have arbitrary degree
+and need not admit a real lift.
+\end{theorem}
+
+\subsection{Why the phase must enter the moment}
+
+An untwisted bilinear estimate with separate coefficients in $a$ and
+$m$ cannot absorb a general multiplier $e(P(am))$. Already for
+$P(n)=\theta n$ a two-by-two minor is nonzero whenever
+$\theta(a-a')(m-m')\notin\ZZ$. We keep the phase on each edge of
+a graph and average the initial vertex of a closed walk before taking
+absolute values. A large average forces an exact identity among
+reciprocal powers of the labels, unless the polynomial has a good
+simultaneous rational approximation. In the former case a prime that
+leaves a vertex with an uncancelled contribution must return. We
+count how many choices such a return permits, including when several
+primes return together.
+
+In the latter case we center divisibility indicators in several
+disjoint prime ranges. The following example explains the division
+in the resulting terms. A label $dq$ at a multiple $v$ of $d$ carries
+$\ind_{q\mid v}-1/q$. The two terms have $v=dqn$ and $v=dn$,
+respectively, so division changes the shift from $h$ to $hq$ in the
+second term. For the phase $an/b+\beta n$, with $(b,dq)=1$, the
+corresponding two evaluations are
+\[
+ \frac{an}{b}+\beta n,\qquad
+ \frac{a\bar q n}{b}+\frac{\beta n}{q},
+ \qquad q\bar q\equiv1\pmod b .
+\]
+Using $an/(bq)$ would make the rational phase depend on the very
+residue being centered. Modular inversion keeps this part periodic
+modulo $b$, while ordinary division gives a smooth real function of
+the starting vertex. Formula~\eqref{eq:center} implements this rule
+in every degree.
+
+The terms removed by centering have their own fourth moment. After
+division by the primes whose indicators remain, the shift depends
+only on the primes whose means were taken. Closure of a four-step
+walk is then the additive equation $x+y=z+w$. This gives the three
+estimates in the following table.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range of $\HH_X(P)$ & Source of cancellation\\
+\midrule
+$>\exp(R^{0.60})$ & Reciprocal powers and returns of primes\\
+$(R^{B_k},\exp(R^{0.60})]$ & Real and modular bounds on rectangles\\
+$\le R^\sigma$ & A sieve on rectangles and short exponential sums\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses the distance hypothesis. A height in the remaining
+gap exceeds the minor-arc threshold at scale $R^{\sigma/B_k}$.
+For the dynamical application, a second moment over a cover of a
+fiber produces precisely the shifted products in \eqref{eq:limit}.
+Its diagonal costs $m_H(\eps)/H$.
+
+\subsection{Related results}
+
+Tao \cite{Tao} proved the logarithmically averaged binary Chowla and
+Elliott theorems. Tao and Ter\"av\"ainen \cite{TT} studied the structure
+of logarithmically averaged correlations of higher order.
+Frantzikinakis and Host \cite{FH17} developed higher order Fourier
+analysis for individual multiplicative functions. Their results on
+Furstenberg systems \cite[Corollary~1.4 and the subsequent remarks]{FH21}
+give logarithmic cancellation for shifted products against a fixed
+polynomial phase with an irrational nonconstant coefficient. Here the
+average is ordinary and the supremum over coefficients is taken at
+each length.
+
+For ordinary untwisted averages see OpenAI
+\cite[Theorems~1.1 and~1.2, Corollary~1.3]{OpenAI} for the binary
+Chowla and corrected Elliott results, and \cite{Quantitative} for
+quantitative estimates in progressions. Hughes
+\cite[Theorems~1 and~2, Remark~45]{Hughes} obtains a much stronger
+untwisted exponent than $c_k$. With $L=\log X$, if one factor is
+$-1$ on primes above $\exp(L^{1-\eta})$, the saving is
+$L^{-1/2+\eta}$ for $0<\eta<1/2$ against an arbitrary partner.
+If both factors satisfy the prime condition the saving is
+$L^{-1+\eta}$ for $0<\eta<1$. These bounds allow a bounded weight
+of fixed period. The additional uniformity in \eqref{eq:affine}
+concerns periods and real coefficients that can vary freely with $X$.
+
+Pouly \cite[Sections~1 and~4--6]{Pouly} formulated the localization
+question, treated even reciprocal powers modulo composite integers
+\cite[Lemma~6.5]{Pouly}, and studied a quantitative estimate for the
+adjacent Liouville pair with a quadratic phase. We use his separation
+of rational and real arguments after partial division and his fourth
+moment with reciprocal powers, extending the reciprocal-power bounds
+to odd degrees and arbitrary composite denominators uniformly over
+scale-dependent pairs. The long moment, the return argument and the
+dynamical application build on Wu and Peng
+\cite[Theorems~1 and~2]{WP}, who established qualitative polynomial
+cancellation and continuous skew-product disjointness for the M\"obius
+and Liouville functions. A growing set of omitted primes, a restriction
+on their sizes and several independently centered bands supply the
+quantitative saving and the extension to arbitrary strongly aperiodic
+factors and uniform multiplicative partners here. We also track the
+error in passing from intervals to independent residues throughout the
+moment.
+
+Theorem~\ref{thm:dyn} concerns the ordinary averages in Sarnak's
+disjointness question \cite{Sarnak}. Frantzikinakis and Host
+\cite{FH18} proved logarithmic disjointness in particular for uniquely
+ergodic systems of zero entropy. Huang, Wang and Ye \cite{HWY}
+proved M\"obius disjointness under subpolynomial measure complexity
+for every invariant probability measure. Our covering condition
+measures orbits within a single fiber, uniformly in the base point.
+It applies in particular to isometric fibers.
+
+\subsection{The short-sum input}
+
+We use the corrected form of the theorem of Matom\"aki, Radziwi\l\l{}
+and Tao \cite[Theorem~1.7 and (1.12)]{MRT}, abbreviated MRT. For
+$10\le H\le U$, a $1$-bounded multiplicative function $a$, and
+$Q_*=\min\{(\log U)^{1/125},(\log H)^5\}$, it gives
+\begin{equation}\label{eq:mrt}
+\begin{split}
+ &\sup_{\xi\in\TT}\frac1{UH}\int_0^U
+ \left|\sum_{x\le n\le x+H}a(n)e(n\xi)\right|\,dx\\
+ &\hspace{15mm}\ll \exp\big(-M_a(U;Q_*,U)/20\big)
+       +\frac{\log\log H}{\log H}+(\log U)^{-1/700}.
+\end{split}
+\end{equation}
+We also use their estimate
+\[
+ M_\lambda(U;(\log U)^{1/125},U)
+ \ge (1/3-\eps)\log\log U-O_\eps(1).
+\]
+The same estimate holds for $\mu$, which agrees with $\lambda$ on
+primes. These are the analytic inputs for small height and the
+classical signs. The proof of localization is independent of both.
+We use Mertens' prime sum, Chebyshev's bound for prime counting,
+elementary Fourier and spectral theory, character separation,
+Stone--Weierstrass and, in one example, Kronecker's theorem.
+We prove the graph, sieve and transfer estimates below.
+
+\section{Simultaneous detection of the coefficients}\label{sec:weyl}
+
+The starting vertex of a walk will lie in an interval inside a
+residue class. We need a common multiplier for all the coefficients,
+with the error in each degree measured against the original length.
+
+\begin{lemma}\label{lem:weyl}
+Let $N\ge1$ be an integer, $I$ an interval in $[1,N]$, and
+$D\ge\max\{10,k+1\}$. If $V(n)=\sum_{j=0}^k v_j n^j$ satisfies
+$\left|\sum_{n\in I}e(V(n))\right|\ge N/D$, then some integer
+$1\le m\le D^{E_k}$ satisfies
+\begin{equation}\label{eq:weyl}
+ \|mv_j\|\le D^{E_k}N^{-j}\qquad(1\le j\le k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First consider only $v_k$, with exponent $A_k$. For $k=1$ the
+geometric sum gives the assertion with $m=1$. For $k\ge2$ put
+$A=A_{k-1}$, $F=D^{3A}$ and $G=D^3 F$. If $N\le24FG$, take $m=1$,
+since $N^k\le D^{100kA}$. Otherwise, expanding the square and grouping
+by positive differences gives
+\[
+ \sum_{h'=1}^{N-1}
+ \left|\sum_{n\in I\cap(I-h')}e\big(V(n+h')-V(n)\big)\right|
+ \ge\frac{N^2/D^2-N}{2}\ge\frac{N^2}{4D^2}.
+\]
+At least $N/D^3$ inner sums have size at least $N/D^3$, since
+each is at most $N$ and $2/D^3<1/(4D^2)$. Their leading coefficients
+in degree $k-1$ are $kh'v_k$. Applying induction with $D^3$ and
+pigeonholing the multiplier $\ell\le F$, we obtain at least $N/G$
+indices with $\|h'\alpha\|\le FN^{1-k}$, where $\alpha=\ell k v_k$.
+
+Two such indices have positive gap $b\le2G$. Write $b\alpha=a+\gamma$
+with $a\in\ZZ$ and $|\gamma|\le2FN^{1-k}$. For every selected index,
+\[
+ |h'\gamma|\le2F,\qquad
+ \|h'\gamma\|=\|bh'\alpha\|\le bFN^{1-k}.
+\]
+There are at most $6F$ possible nearest integers. One of them serves
+at least $N/(6FG)$ indices, two of which have gap at least
+$N/(12FG)$. Subtraction gives $|\gamma|\le48F^2G^2N^{-k}$.
+Both $b\ell k$ and $48F^2G^2$ are at most $D^{A_k}$, proving the
+leading coefficient assertion.
+
+We now induct simultaneously, starting with the same linear case.
+Write $v_k=a/m_0+\beta$ with $m_0\le D^{A_k}$ and
+$|m_0\beta|N^k\le D^{A_k}$, hence also $|\beta|N^k\le D^{A_k}$.
+Summation by parts bounds the original sum
+by $1+2\pi D^{A_k}$ times the largest partial sum with $e(\beta n^k)$
+removed. The periodic factor $e(an^k/m_0)$ is a linear combination
+of the $m_0$ additive characters of its period with total coefficient
+mass at most $m_0$. Some interval sum of degree at most $k-1$ thus
+has size at least $N/D^{2A_k+2}$. Its only changed coefficient is
+the linear one, shifted by a multiple of $1/m_0$. Induction gives a
+multiplier $m_1\le D^{(2A_k+2)E_{k-1}}$ with the corresponding errors.
+Multiplication by $m_0$ clears the shift and multiplies those errors
+by at most $D^{A_k}$. In degree $k$ we have
+$\|m_1m_0v_k\|\le m_1D^{A_k}N^{-k}$ by the leading coefficient
+assertion. The recurrence in \eqref{eq:constants} gives \eqref{eq:weyl}
+with $m=m_0m_1$.
+\end{proof}
+
+\section{Prime divisors and the distribution of endpoints}\label{sec:primes}
+
+Throughout the arithmetic proof we may take $R$ sufficiently large
+in terms of $h,k$. For bounded $R$ the trivial bound suffices.
+Write $l=\log R$ and subtract the constant coefficient of $P$, which
+merely rotates the sum. We use two choices of prime sets.
+If $\HH_X(P)>\exp(R^{0.60})$, put $b=1$ and use only the set $\PP$
+defined below. Otherwise choose a minimizing denominator $b$ and
+nearest integers $a_j$ to $b\theta_j$, and write
+\begin{equation}\label{eq:split}
+ P(n)=U_b(n)+V(n),\qquad
+ U_b(n)=\sum_{j=1}^k\frac{a_j}{b}n^j,\qquad
+ V(n)=\sum_{j=1}^k\beta_j n^j.
+\end{equation}
+Then $b\le\HH_X(P)$ and $X^j|\beta_j|\le\HH_X(P)/b$.
+In this case we use both sets of primes.
+
+Delete prime divisors of $bh$ from every range in what follows. Define
+\begin{equation}\label{eq:params}
+\begin{aligned}
+ J&=\lfloor R^{0.08}\rfloor, &t&=2\lceil R^{0.20}\rceil,\\
+ K&=\lfloor0.004l\rfloor, &S&=\lceil0.025l\rceil,\\
+ d_0&=2\rho, &M&=2^{16},\\
+ \alpha&=0.01, &\nu&=\alpha+M\rho=0.01+2^{-20},\\
+ r&=\lfloor\rho l\rfloor, &\PP&=\{p:R^{0.05}<\log p\le R^{0.06}\},\\
+ &&\PP^+&=\{p\in\PP:\log p\ge R^{0.06-d_0}\}.
+\end{aligned}
+\end{equation}
+For $1\le a\le r$ put
+\[
+ \QQ_a=\{q:R^\alpha\exp((a-1)M)<\log q\le R^\alpha\exp(aM)\},
+ \qquad V_a=\sum_{q\in\QQ_a}\frac1q .
+\]
+In the case of very large height set $r=0$ wherever these bands would
+occur. The bands are disjoint from $\PP$ since $\nu<0.05$. The
+deletions cost $O_h((1+R^{0.60})\exp(-R^\alpha))$ in reciprocal mass,
+by counting prime factors of $bh$. Mertens' theorem gives, uniformly
+in $a$,
+\[
+ W=\sum_{p\in\PP}\frac1p=0.01l+o(1),\qquad
+ \sum_{p\in\PP^+}\frac1p=d_0l+o(1),\qquad V_a=M+o(1).
+\]
+Thus $W+\sum_a V_a\le0.011l$ for large $R$.
+
+\subsection{Reduction to unit values at the auxiliary primes}
+
+For every auxiliary prime and for each function independently choose
+a random complex unit of mean the given prime value $z$. If $z\ne0$
+use $\pm z/|z|$ with probabilities $(1\pm|z|)/2$, and for $z=0$ use
+fair signs. Set the values on powers of that prime equal to the
+corresponding powers of the unit. Keep every other local value.
+By independence the expected product at $n,n+h$ equals the original
+one unless an auxiliary prime square divides one of the arguments.
+Allowing a discrepancy of two, the normalized cost is at most
+\[
+ 4(1+h/X)\sum_{m\ge\exp(R^\alpha)}m^{-2}\ll_h\exp(-R^\alpha).
+\]
+For any test in the distance, changing the values at auxiliary primes
+costs at most twice their total reciprocal mass. Consequently in
+part~(ii) of Theorem~\ref{thm:finite} the factor meeting the hypothesis
+has distance squared at least $0.07l$ at $Q_R,T_R$ in every realization.
+Call it the distinguished factor. We work with the modified functions,
+still denoted $f,g$, and take expectations at the end. For any product
+$u$ of auxiliary primes, with repetitions allowed, and any $n\ge1$,
+\begin{equation}\label{eq:units}
+ f(un)=f(u)f(n),\qquad g(un)=g(u)g(n),\qquad |f(u)g(u)|=1 .
+\end{equation}
+This local identity suffices even for functions vanishing at other
+prime powers.
+
+\subsection{Good vertices and admissible incidences}\label{sec:good}
+
+Let $\DD$ consist of products of $J$ distinct members of $\PP$, and set
+\[
+ A=\sum_{d\in\DD}\frac1d,\qquad
+ G(v)=\{p\in\PP:p\mid v\},\qquad
+ w(v)=\binom{|G(v)|}{J}.
+\]
+In $J+S$ independent samples from $\omega(p)=1/(pW)$, the probability
+of a collision is at most $(J+S)^2\max_p\omega(p)=o(1)$.
+Conditioning the first $J$ to be distinct gives their product the law
+$\Pr(d)=1/(dA)$. Counting its $J!$ orderings gives
+\begin{equation}\label{eq:A}
+ A=(1+o(1))\,\frac{W^J}{J!},\qquad |\log A|\ll R^{0.08}l.
+\end{equation}
+In the \emph{residue model} the starting integer has independent
+uniform residues at all auxiliary primes. Each translate uses the
+same residues shifted by its offset. This is a finite probability
+space for every $R$.
+
+Call a vertex $v$ \emph{good} if it satisfies the following three tests.
+\begin{enumerate}
+\item $|G(v)|=J+s$ with $K\le s\le S$.
+\item Each interval $[j,j+1)$, $j\in\ZZ$, contains at most
+$200J R^{-0.06+d_0}$ logarithms of primes in $G(v)\cap\PP^+$.
+\item For every auxiliary prime $p$ and every class modulo $p$, at most
+$C_1=2^{2S}$ subsets of $G(v)\setminus\{p\}$ of size at most $S$
+have product in that class. The empty product is included.
+\end{enumerate}
+At a good vertex, $w(v)=\binom{J+s}{s}$, whence
+\begin{equation}\label{eq:w}
+\begin{aligned}
+ \wmin=J^K/K!&\le w(v)\le w_*=(J+S)^S,\\
+ \log\wmin&=(0.00032+o(1))l^2,\qquad \log w_*=O(l^2).
+\end{aligned}
+\end{equation}
+Call $(v,d)$ an \emph{admissible incidence} if $v$ is good, $d\in\DD$,
+$d\mid v$, and
+\begin{equation}\label{eq:omit}
+ \big(G(v)\setminus\{p:p\mid d\}\big)\cap\PP^+\ne\varnothing.
+\end{equation}
+A divisor $d$ omits exactly $s$ of the available primes. Requiring one
+of them near the top of the range spreads the possible values of
+$\log d$ over enough intervals to offset the subsequent dyadic sum.
+
+\begin{lemma}\label{lem:good}
+Choose $d$ with probability $1/(dA)$ and independently give $z$
+uniform independent residues at $\PP$. If $a$ is a unit at every
+prime of $\PP$, the probability that $(d(az+j),d)$ fails to be
+admissible is $O(R^{-d_0})$, uniformly in $a,j$.
+\end{lemma}
+
+\begin{proof}
+The affine change preserves uniformity. Given $d$, the extra primes
+are independent Bernoulli choices of means $1/p$ outside $d$. Their
+mean count is $W'=0.01l+o(1)$, since the reciprocal mass in $d$ is at
+most $J\exp(-R^{0.05})=o(1)$. The probability of omitting no top prime
+is at most $\exp(-d_0 l+o(1))$. For the number $s$ of extra primes,
+the expectations of $2^{-s}$ and $2^s$ give
+\[
+ \Pr(s<K)\le2^K e^{-W'/2},\qquad
+ \Pr(s>S)\le2^{-S}e^{W'}.
+\]
+Both bounds are $O(R^{-0.001})$, using $2/3<\log2<3/4$.
+
+Given $d$ and an admissible count $s$, the extra subset $E$ has weights
+proportional to $\prod_{p\in E}(p-1)^{-1}$. Replacing these by
+$\prod_{p\in E}p^{-1}$ changes probabilities by a factor $1+o(1)$
+uniformly, since $S\exp(-R^{0.05})=o(1)$. The new law is that of $s$
+further samples conditioned on distinctness and avoidance of $d$.
+These events have probability $1-o(1)$ uniformly in $d$. In summing
+over $d$, bound $\Pr(s\mid d)$ by one. We can therefore estimate the
+remaining failures on $J+s$ independent samples restricted to distinct
+outcomes, and sum over $O(l)$ choices of $s$.
+
+For a bin meeting the top range, Chebyshev's bound gives a sampling
+probability at most $e^{-j}\pi(e^{j+1})/W\le10R^{-0.06+d_0}$ for
+large $R$. Here $\pi$ counts primes. The expected count is at most
+$20J R^{-0.06+d_0}$. For the first integer $u>200J R^{-0.06+d_0}$,
+the union bound over $u$ indices and $u!\ge(u/e)^u$ give probability
+at most $(e/10)^u$. There are $O(R^{0.06})$ bins, while
+$J R^{-0.06+d_0}$ grows as a positive power of $R$.
+
+For the third test, suppose that more than $2^{2S}$ subsets have the
+same residue. Choose two distinct ones. Their union has size at most
+$2S$, so a third subset contains an index outside that union. There
+are $\exp(O(l^2))$ choices of the three index sets and the fresh index,
+by bounding each subset count by $(J+S+1)^S$. Expose all samples
+except the fresh one. On distinct outcomes the first two products
+differ by a nonzero integer of absolute value at most $\exp(SR^{0.06})$,
+by unique factorization. This leaves at most $SR^{0.06-\alpha}$
+possible auxiliary prime divisors $p$ of their difference.
+
+For a given such $p$, discard the possibility that $p$ divides an
+exposed factor of any of the three products, which the test excludes.
+The third congruence prescribes a single unit class for the fresh
+sample. Its probability is at most
+\[
+ \frac{1}{W}\left(\exp(-R^{0.05})+\frac{R^{0.06}}{p}\right).
+\]
+Indeed, bound the first reciprocal integer separately and estimate
+the rest by an integral with spacing $p$. Since $p>\exp(R^\alpha)$,
+this bound beats $\exp(-C l^2)$ for every fixed $C$ even after summing
+over the possible prime divisors. The estimates give the stated
+probability after summation over $s$.
+\end{proof}
+
+Two consequences will be used at each departure vertex. First, for
+$D>0$ and good $v$,
+\begin{equation}\label{eq:dyadic}
+ \sum_{\substack{D\le d<2D\\(v,d)\ \mathrm{admissible}}}
+ \frac1{w(v)}\le U_0,\qquad U_0=400S R^{-0.06+d_0}.
+\end{equation}
+Choose an ordered list of $s$ omitted primes uniformly without
+replacement. Designate a top prime in at most $s$ ways and expose
+the other $s-1$ primes. Of the remaining $J+1$ choices the designated
+prime must have logarithm in an interval of length $\log2<1$, meeting
+at most two bins. Test~(ii) proves \eqref{eq:dyadic}.
+
+Second, for an auxiliary prime $p\notin G(v)$, specifying $d\bmod p$
+leaves at most $C_1$ choices. For $p\in G(v)$ with $p\mid d$, the
+same holds on specifying $d/p\bmod p$. Indeed, divide the product
+of $G(v)\setminus\{p\}$ by the omission product and use test~(iii).
+Prescribing a nonzero $j$-th power of either unit or its inverse leaves
+at most $jC_1$ choices, by the root bound over a field.
+
+\subsection{From intervals to the residue model}\label{sec:crt}
+
+The period of the entire set of auxiliary primes can exceed the
+interval of summation. We record the comparison with the residue
+model in a form that allows all the choices in a moment to be summed
+before taking a root.
+
+For fixed numerical labels we test at most $t+1$ integer translates
+of a starting variable $v$. Prescribe the sets $G$ of size at most
+$J+S$ there, and allow at most $tr$ used primes from the $\QQ_a$.
+For the endpoint test $d(az+j)$ in Lemma~\ref{lem:good}, primes of $d$
+are automatic and at every other prime one tests a single residue of
+$z$. A mean of $w$ restricted to good vertices is also covered by this
+procedure. The intervals will have length $O_h(XY)$ for
+$1\le Y\le\exp(O(R^{0.14}))$, or $O_h(Xz)$ for the shorter products
+$z$ in Section~\ref{sec:division}.
+
+For each prescribed list, force every prime present at any translate.
+Check at its forced residue the requirements at all other translates,
+rejecting inconsistent lists. At each remaining prime of $\PP$ one
+must avoid at most $t+1$ classes. Use inclusion--exclusion for the
+events of hitting a forbidden class, through the largest even integer
+$u\le R^{0.40}$. If exactly $s$ events occur, the alternating binomial
+identity bounds the pointwise error by $\binom{s}{u+1}$. By independence
+the mean of this error in the residue model is at most
+\begin{equation}\label{eq:crt}
+ \frac{((t+1)W)^{u+1}}{(u+1)!}\le \exp(-2R^{0.40})
+\end{equation}
+for large $R$, since $(t+1)W=O(R^{0.20}l)$. For integer counts each
+term is a union of classes given by the Chinese remainder theorem.
+A class modulo $m$ contributes $N'/m+O(1)$ in an interval of length
+$N'$. Applying this also to the next layer bounds the integer
+remainder by $N'$ times \eqref{eq:crt} plus the accumulated counting
+errors.
+
+Here are bounds for the accumulated errors.
+\begin{enumerate}
+\item Every $d$ satisfies $\log d\le R^{0.14}$. A product of one
+prime from each $\QQ_a$ has logarithm at most $rR^\nu\le R^{0.011}$.
+Label strings, orientations, lists of sets $G$ and choices of starting
+residues at used primes from the $\QQ_a$ together number at most
+\[
+ \exp\big(O(R^{0.34}+trR^\nu+t\log(t+2))\big)\le\exp(R^{0.35}).
+\]
+For example the lists cost at most
+$(1+\#\PP)^{(t+1)(J+S+1)}$. The same upper bound absorbs fixed powers
+of $w_*$ and $1/A$, and factors $2^{O(rt)}$, by \eqref{eq:A}
+and \eqref{eq:w}.
+\item Through the first omitted layer the extra logarithmic cost is
+$O((u+1)(R^{0.06}+\log(t+2)))$. Thus there are at most
+$\exp(R^{0.47})$ classes in total and each modulus is at most
+$\exp(R^{0.47})$, before adjoining $b$. For \eqref{eq:split} we may
+also enumerate residues modulo $b\le\exp(R^{0.60})$, which is coprime
+to all the auxiliary primes.
+\item In \eqref{eq:split} we may average jointly a multiplier of
+modulus at most one depending on the used residues from the $\QQ_a$
+and on $v\bmod b$. A further smooth factor of modulus at most one
+and total variation at most $\exp(R^{0.62})$ can be retained under an
+ordinary integral in the starting variable. On a class modulo $m$,
+partial summation gives discrepancy $O(1+\text{total variation})$
+against $1/m$ times that integral. Apply the absolute remainder
+bound \eqref{eq:crt} \emph{before} using this discrepancy. After
+division by $XY$ or $Xz$, the two errors together are
+\[
+ \ll_h \exp(R^{0.35}-2R^{0.40})
+       +X^{-1}\exp(R^{0.47}+R^{0.60}+R^{0.62})
+ \ll_h\exp(-R^{0.38}),
+\]
+since $X\ge e^R$. The same conclusion holds with the smooth or
+external factors absent. Count bad endpoints by subtracting the
+admissible count from the total.
+\end{enumerate}
+For very large height we retain the oscillatory sum on each truncated
+class, using \eqref{eq:crt} in absolute value for the omitted layer.
+Section~\ref{sec:large} bounds these retained sums directly. All
+comparisons concern translates for fixed numerical strings. Successive
+choices of divisors may depend on the entire history of a walk.
+
+\section{The edge matrices and a localized trace bound}\label{sec:trace}
+
+At very large height take $\ell=d\in\DD$ and set
+\begin{equation}\label{eq:large-coeff}
+ b_\ell(v)=\overline{f(\ell)g(\ell)}\,e(P(v/\ell)).
+\end{equation}
+In the decomposition \eqref{eq:split}, let $Q=\prod_{a=1}^r q_a$,
+$q_a\in\QQ_a$, take $\ell=dQ$ and set
+\begin{equation}\label{eq:center}
+ b_\ell(v)=\overline{f(\ell)g(\ell)}
+ e\big(U_b(\bar\ell v)+V(v/\ell)\big)
+ \prod_{a=1}^r\frac{\ind_{q_a\mid v}-1/q_a}{V_a}.
+\end{equation}
+Bars on integers denote inverses modulo $b$, with value zero for
+$b=1$. Disjointness of the prime ranges makes the decomposition of
+$\ell$ unique. In both cases include the edge from $v$ to $v+h\ell$
+if $0<v\le X\ell$ and both $(v,d)$ and $(v+h\ell,d)$ are admissible.
+The full prefix in this definition retains exactly the cutoff that
+will occur after division.
+
+Group the labels into dyadic intervals $Y\le\ell<2Y$, where $Y$ is a
+power of two, and put $L_Y=\lceil(4+2h)YX\rceil$. Both endpoints lie
+in $[1,L_Y]$. On these integer coordinates define
+\begin{equation}\label{eq:matrices}
+\begin{aligned}
+ E_Y&=\sum_{\text{edges in }[Y,2Y)}
+       \frac{Y}{\ell}b_\ell(v) f(v)g(v+h\ell),\\
+ D_Y(v,v+h\ell)&=\frac{Y b_\ell(v)}{\ell\sqrt{w(v)w(v+h\ell)}},
+ & T_Y&=\begin{pmatrix}0&D_Y\\D_Y^*&0\end{pmatrix}.
+\end{aligned}
+\end{equation}
+Other entries of $D_Y$ vanish. Each pair of endpoints determines its
+label. The two copies of the interval allow two independent complex
+endpoint functions.
+
+Call $v$ active for $Y$ if it is good and some label in the dyad has
+$d\mid v$, ignoring all other edge tests. Write
+$Z_Y=\EE[w(v)\ind_{\{v\ \mathrm{active\ for}\ Y\}}]$ in the residue
+model. Since $\EE w=\sum_{d\in\DD}\Pr(d\mid v)=A$,
+\begin{equation}\label{eq:activity}
+ \sum_Y Z_Y\ll(1+SR^{0.06}+rR^\nu)A,\qquad
+ \#\{Y\}\ll R^{0.14}.
+\end{equation}
+Indeed, at a single good vertex each eligible $d$ is the product of
+$G(v)$ divided by at most $S$ omitted primes. The logarithms of such
+divisors differ by at most $SR^{0.06}$, and $\log Q\le rR^\nu$.
+This bounds the number of dyads at the vertex independently of the
+location of the interval of logarithms. The second estimate follows
+from the global bound for $\log\ell$.
+
+\begin{lemma}[Localized trace estimate]\label{lem:trace}
+Suppose $u_0\ge R^{-1}$ and in each dyad
+\[
+ \frac{\Tr(T_Y^t)}{XY}\ll_h u_0^t+\exp(-R^{0.38}).
+\]
+Then
+\begin{equation}\label{eq:trace}
+ \frac{1}{AX}\sum_Y\frac{|E_Y|}{Y}
+ \ll_h R^{0.06+o(1)}u_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On active vertices put $a=\bar f\sqrt w$ on the first copy and
+$b'=g\sqrt w$ on the second, setting each vector to zero elsewhere.
+With the inner product linear in the second argument,
+$\langle a,T_Y b'\rangle=E_Y$. By Section~\ref{sec:crt},
+\[
+ \|a\|_2^2,\ \|b'\|_2^2\le C_h XY Z'_Y,\qquad
+ Z'_Y=Z_Y+\exp(-R^{0.37}).
+\]
+The sum estimate in \eqref{eq:activity} persists for $Z'_Y$ by
+\eqref{eq:A}. Split $b'$ into consecutive blocks $b'_j$ of length
+$H_Y=2hY$, shortening the last if necessary. Let $a_j^+$ be $a$
+restricted to the corresponding block and its two neighbors.
+Every edge has length at most $H_Y$, so
+$\langle a,T_Y b'_j\rangle=\langle a_j^+,T_Y b'_j\rangle$ and
+$\sum_j\|a_j^+\|_2^2\le3\|a\|_2^2$.
+
+Let $s_j$ be the sum of the diagonal entries of $T_Y^t$ over the
+second-copy block. H\"older's inequality in the spectral decomposition
+and positivity for even $t$ give
+\[
+ \|T_Y b'_j\|_2
+ \le\|b'_j\|_2^{1-2/t}\langle b'_j,T_Y^t b'_j\rangle^{1/t}
+ \le\|b'_j\|_2^{1-2/t}(H_Y w_* s_j)^{1/t}.
+\]
+Indeed the compression of $T_Y^t$ has norm at most its trace $s_j$,
+and $\|b'_j\|_2^2\le H_Yw_*$. By Cauchy--Schwarz in each block and
+H\"older with reciprocal exponents $1/2,1/2-1/t,1/t$,
+\[
+ |E_Y|\le\sqrt3\,\|a\|_2\|b'\|_2^{1-2/t}
+       \big(H_Yw_*\,\Tr(T_Y^t)\big)^{1/t}.
+\]
+Here $\exp(-R^{0.38})=o(u_0^t)$. Divide by $XY$ and sum, using
+\[
+ \sum_Y (Z'_Y)^{1-1/t}\le
+ (\#\{Y\})^{1/t}\left(\sum_Y Z'_Y\right)^{1-1/t}.
+\]
+After division by $A$, the factor
+$(\#\{Y\}\max_Y H_Y\, w_*/A)^{1/t}$ is bounded, since its logarithm
+is $O_h((R^{0.14}+l^2+R^{0.08}l)/t)=o(1)$. The remaining loss from
+\eqref{eq:activity} is $R^{0.06+o(1)}$, as required.
+\end{proof}
+
+In the trace the signs $\eps_i$ alternate according to the two copies.
+Write
+\[
+ v_i=v_{i-1}+\eps_i h\ell_i,\qquad
+ u_i=\min(v_{i-1},v_i),\qquad v_t=v_0.
+\]
+Use $b_{\ell_i}(u_i)$ for a positive step and its conjugate for a
+negative step. Cyclicity makes the product of the normalizing factors
+exactly $\prod_i w(v_{i-1})^{-1}$. With labels and signs fixed, all
+offsets are known and the cutoffs intersect in a single interval of
+starts of length at most $L_Y$. The factors $Y/\ell_i$ and the unit
+label weights are constant in the starting vertex and bounded by one
+in modulus. We average over starts before taking absolute values.
+Once a nonnegative bound has been obtained we can drop closure and
+sum successively, retaining the departure weights.
+
+\section{Very large height and returns of primes}\label{sec:large}
+
+Assume $\HH_X(P)>\exp(R^{0.60})$. For a fixed closed string the phase
+in \eqref{eq:large-coeff} is
+\[
+ W_0(v)=\sum_{i=1}^t\eps_i P((v+c_i)/d_i),
+ \qquad c_i=u_i-v_0,\qquad v=v_0.
+\]
+We first reduce the trace to strings satisfying
+\begin{equation}\label{eq:resonance}
+ \sum_{i=1}^t\eps_i d_i^{-j}=0
+ \qquad\text{for some }1\le j\le k .
+\end{equation}
+The degree is allowed to vary with the string. Each such sum occurs
+on the diagonal of a triangular coefficient transformation.
+
+\subsection{Inversion on a progression}
+
+Suppose all the sums in \eqref{eq:resonance} are nonzero. On a
+truncated class of Section~\ref{sec:crt} write $v=v_*+mn$ with
+$-m<v_*\le0$. The positive starts correspond to an interval of
+integers $1\le n\le L_Y$. We claim that the sum of $e(W_0(v))$ on
+this class has modulus less than $L_Y\exp(-R^{0.50})$. Otherwise
+apply Lemma~\ref{lem:weyl} with $N=L_Y$ and $D=\exp(R^{0.50})$.
+The vector of nonconstant coefficients of $W_0(v_*+mn)$ is
+$H(\theta_1,\ldots,\theta_k)^{\mathsf T}$, where $H$ is upper
+triangular with
+\[
+ H_{ij}=\binom ji m^i
+ \sum_{s=1}^t\eps_s\frac{(v_*+c_s)^{j-i}}{d_s^j}
+ \qquad(1\le i\le j\le k).
+\]
+Its diagonal is nonzero. The integer $\prod_s d_s^k$ clears the
+denominators, and the cleared entries are at most
+$\exp(O_{k,h}(R^{0.47}))$ in absolute value, since
+$|c_s|\le2htY$, $m\le\exp(R^{0.47})$ and
+$\sum_s\log d_s\le tR^{0.14}$. By the adjugate formula there is a
+positive integer $a$ with $aH^{-1}$ integral, with $a$ and the
+absolute values of all its cleared entries bounded by the same
+expression after changing the constant.
+
+Multiply the simultaneous approximations \eqref{eq:weyl} by
+$aH^{-1}$. Row $i$ only uses errors of orders $L_Y^{-j}$ with
+$j\ge i$. Hence a single multiplier at most
+$\exp(O_{k,h}(R^{0.50}))$ brings every $\theta_i$ within
+$\exp(O_{k,h}(R^{0.50}))X^{-i}$ of an integer. This contradicts the
+height assumption. The small sums over at most $\exp(R^{0.47})$
+classes, together with the discarded layers, cost
+$O_h(\exp(-R^{0.38}))$ in the normalized trace. On the remaining
+strings use the absolute bound one for the phase and the unsigned
+residue comparison.
+
+\subsection{Counting the resonant strings}
+
+Fix a degree $j$ in \eqref{eq:resonance}. For each prime $p$ used in
+the labels, define its partial sum, or charge, by
+\[
+ C_p(i)=\sum_{\substack{s\le i\\p\mid d_s}}
+        \eps_s(d_s/p)^{-j}\pmod p .
+\]
+Let $D_*$ be the product of all distinct primes used. Multiply
+\eqref{eq:resonance} by $D_*^j$ and reduce modulo $p$ to get
+$0=(D_*/p)^jC_p(t)$. Thus $C_p(t)=0$. All the inverses exist by
+squarefreeness.
+
+Mark step $i$ if any of the following events occurs.
+\begin{enumerate}
+\item $i>1$ and $d_i=d_{i-1}$.
+\item $C_p(i)=0$ for some $p\mid d_i$.
+\item A prime of an earlier label divides $v_i$ but does not divide
+$v_{i-1}$.
+\end{enumerate}
+At a good departure vertex, with all previous choices fixed, the
+weight $\sum 1/w(v_{i-1})$ of the marked choices is at most
+\begin{equation}\label{eq:marked}
+ \frac{1+(J+S)j C_1+tJ C_1}{\wmin}
+ \le\exp(-0.00030l^2)
+ \le U_0\exp(-0.00029l^2).
+\end{equation}
+Indeed the first event admits at most one choice. For the second,
+the new inverse power must equal $-\eps_i C_p(i-1)$ modulo one of at
+most $J+S$ primes. This is impossible for a zero target and otherwise
+leaves at most $jC_1$ choices. In the third event,
+$v_{i-1}+\eps_i h d_i\equiv0\pmod p$ prescribes $d_i$ modulo a prime
+outside $G(v_{i-1})$, since $p\nmid h$. There are at most $tJ$ such
+primes. Now use the residue test and \eqref{eq:w}.
+
+Consider an index $i<t$ with $d_{i+1}\ne d_i$ and no mark of type~(ii)
+at $i$. Equal cardinalities give a prime $p\mid d_i$ absent from
+$d_{i+1}$. Then $p\mid v_i$, $p\nmid v_{i+1}$ and $C_p(i)\ne0$.
+To clear its charge this prime must occur in a later label. It must
+first return to a vertex, since each label divides both endpoints.
+Assign $i$ to the pair consisting of that first return step and $p$.
+Two losses of the same prime cannot have the same first return.
+At most $S$ primes enter at a return step, since both endpoints
+already contain the $J$ primes of that step. If $N_m$ counts steps
+of type $m$ and $N_*$ counts the union of the three sets, then
+\begin{equation}\label{eq:returns}
+ t-1\le N_1+N_2+S N_3\le(S+2)N_*,
+ \qquad N_*\ge\frac{t}{2S}\quad(t,S\ge4).
+\end{equation}
+Here indices with $d_{i+1}=d_i$ are counted at step $i+1$. The
+factor $S$ accounts for simultaneous returns.
+
+Fix a starting residue vector and prescribe the marked set in at
+most $2^t$ ways. With closure dropped, sum the successive choices
+using \eqref{eq:dyadic} at ordinary steps and \eqref{eq:marked} at
+marked ones. The previous history determines each test for a new
+choice. Including both starting copies and the $k$ possible degrees
+gives
+\[
+ \frac{\Tr(T_Y^t)}{XY}\le
+ C_h\,2k(2U_0)^t\exp\left(-\frac{0.00029l^2t}{2S}\right)
+ +O_h\big(\exp(-R^{0.38})\big).
+\]
+Since $0.00029/(2\cdot0.025)=0.0058$, Lemma~\ref{lem:trace} gives
+$O_{k,h}(R^{d_0-0.0058+o(1)})=O_{k,h}(R^{-0.005})$ in
+\eqref{eq:trace}. To recover the correlation, keep $d\mid v$ and
+the cutoff but remove goodness and \eqref{eq:omit}. Substituting
+$v=dn$ and using \eqref{eq:units} then gives
+$\sum_Y E_Y/Y=AX S_X(f,g;P,h)$ for these unrestricted sums.
+At $dn$ and $d(n+h)$ Lemma~\ref{lem:good} and Section~\ref{sec:crt}
+bound the cost of restoring the tests by $O_h(R^{-d_0})$ after
+division by $AX$. Taking expectations in the prime reduction proves
+the required $O_{k,h}(R^{-\rho})$ estimate at very large height,
+uniformly in both functions.
+
+\section{Centering in several prime ranges}\label{sec:bands}
+
+Assume now that $\HH_X(P)\le\exp(R^{0.60})$ and use \eqref{eq:split}.
+Along a walk the rational phases are constant modulo $b$. On the
+allowed interval of starts, each $u_i/\ell_i$ lies in $[0,X]$.
+The total variation of the exponential of the sum of the signed
+real drifts is at most
+\[
+ 2\pi t\sum_{j=1}^k|\beta_j|X^j\le\exp(R^{0.62}).
+\]
+By Section~\ref{sec:crt} we can average the divisibility tests over
+independent residues and bound the remaining integral by its length.
+For fixed labels, after fixing the integration variable and the
+residues at $\PP$ and modulo $b$, only the centered indicators depend
+on the used residues from the $\QQ_a$.
+
+In one band suppose $q$ occurs $m$ times, at $u$ distinct offsets
+$v_{i-1}-v_0\bmod q$. The two endpoints agree modulo $q$ at each
+occurrence. The expectation of the product of its centered indicators
+vanishes for $m=1$. For $m\ge2$ its modulus is at most $2^m q^{-u}$.
+To see this, expand the product. A nonempty selection of indicators
+has nonzero expectation only if the selected offsets agree, giving
+$1/q$. At least $u-1$ other factors then supply $-1/q$. The term with
+no indicator has modulus $q^{-m}$.
+
+Extract the factor $2^{rt}$. At each occurrence in band $a$ retain
+$1/V_a$ and also $1/q$ if the pair consisting of the prime and its
+offset is new. Since singletons give zero, in each band at least $t/2$
+steps repeat a prime. Record first or repeated use in each slot, in
+at most $2^{rt}$ patterns. We now bound the sum for one pattern.
+
+\subsection{A divisor and the next tuple}
+
+Write $Q_i$ for the product of the prime tuple at step $i$, and choose
+the labels in the order
+\[
+ Q_1,\ (d_1,Q_2),\ (d_2,Q_3),\ \ldots,\ (d_{t-1},Q_t),\ d_t .
+\]
+The first tuple has total weight at most one, since
+$\sum_{q\in\QQ_a}1/(qV_a)=1$. At a joint choice $Q_i$ is fixed,
+$d_i\in[Y/Q_i,2Y/Q_i)$, and $v_{i-1}$ is known. If there are $m$
+repeated slots in $Q_{i+1}$, we claim that the joint weight for
+$d_i,Q_{i+1}$, including $1/w(v_{i-1})$, is at most
+\begin{equation}\label{eq:joint}
+ 2U_0(4/M)^m .
+\end{equation}
+
+First consider tuples in which each repeated slot either keeps the
+prime of $Q_i$ in that band or uses a new offset. Once $d_i$ is
+chosen, the former costs at most $1/V_a$, the latter in total at most
+$t/(V_a\min\QQ_a)$. Their sum is at most $4/M$ for large $R$. New
+slots sum to at most one. By \eqref{eq:dyadic} this part contributes
+at most $U_0(4/M)^m$.
+
+Otherwise a prime $q$ of $Q_{i+1}$ differs from the current prime
+in its band and repeats an offset from a step $j<i$. This forces
+\[
+ v_{i-1}+\eps_i hQ_i d_i\equiv v_{j-1}\pmod q .
+\]
+The difference $v_{j-1}-v_{i-1}$ is known, and $q\nmid hQ_i$. Since
+$q\notin\PP$, the residue test gives at most $C_1$ divisors for each
+such prescription. Choose the band and the witness step in at most
+$rt$ ways. Overcount the other repeated slots by $t^r$ choices and
+bound their weights by one. New slots still sum to at most one.
+This gives at most
+\[
+ \frac{rt^{r+1}C_1}{\wmin}
+ \le\exp\big((0.20\rho-0.00032+o(1))l^2\big)
+ \le U_0(4/M)^r\le U_0(4/M)^m .
+\]
+Thus \eqref{eq:joint} holds. The large factor $t^r$ occurs only
+when a congruence has already restricted the divisor.
+
+The estimates hold for each preceding history, so backward summation
+multiplies them. The last divisor costs at most $U_0$. Allowing both
+starting copies, the expansion factor and the number of patterns,
+and using at least $rt/2$ repeated slots, we get
+\[
+\begin{aligned}
+ \frac{\Tr(T_Y^t)}{XY}
+ &\ll_h \big(2U_0\,4^r(4/M)^{r/2}\big)^t+\exp(-R^{0.38})\\
+ &=\big(2U_0\,2^{-5r}\big)^t+\exp(-R^{0.38}).
+\end{aligned}
+\]
+Separate centering has produced a fixed saving per band. A single
+centered prime of reciprocal mass comparable to $\log R$ would give
+only a power of $\log R$ by this count. Lemma~\ref{lem:trace} yields
+\begin{equation}\label{eq:centered}
+ \frac1{AX}\sum_Y\frac{|E_Y|}{Y}
+ \ll_h R^{d_0-5\rho\log2+o(1)}\ll R^{-\rho}.
+\end{equation}
+
+\subsection{Exact recovery after partial division}\label{sec:division}
+
+Expand \eqref{eq:center}. Let $I\subseteq\{1,\ldots,r\}$ be the
+bands in which the constant term is chosen, and put
+\[
+ z=\prod_{a\in I}q_a,\qquad Q'=Q/z,\qquad \VI=\prod_{a\in I}V_a .
+\]
+In sums over $z$ we use exactly these products. Disregard the endpoint
+tests except for $d\mid v$ and the cutoff. The surviving indicators
+then give $v=dQ'n$ with $1\le n\le Xz$. The contribution to
+$(AX)^{-1}\sum_Y E_Y/Y$ is
+\begin{equation}\label{eq:division}
+ \frac{(-1)^{|I|}}{X\VI}
+ \sum_z\frac{\overline{f(z)g(z)}}{z^2}
+ \sum_{1\le n\le Xz}f(n)g(n+hz)
+ e\big(U_b(\bar z n)+V(n/z)\big).
+\end{equation}
+Indeed the factor $1/(dQ'z)$ acquires another $1/z$ from the means.
+The endpoint values at $dQ'n$ and $dQ'(n+hz)$ cancel the unit factors
+of $dQ'$ by \eqref{eq:units}. The rational argument reduces to
+$\bar z n$ modulo $b$, and the real argument equals $n/z$. Summing
+$1/d$ and $1/Q'$ cancels $A$ and $\prod_{a\notin I}V_a$.
+For $I=\varnothing$ the expression is exactly $S_X(f,g;P,h)$.
+
+For each $I$ the error in removing the endpoint tests is
+$O_h(R^{-d_0})$. In fact, after allowing the interval length $Xz$,
+the absolute weights are
+\[
+ \frac1{dA}\prod_{a=1}^r\frac1{q_a V_a}.
+\]
+For fixed $Q',z$ apply Lemma~\ref{lem:good} at $dQ'n$ and
+$dQ'(n+hz)$ and the comparison of Section~\ref{sec:crt} on $(0,Xz]$.
+Here $Q'$ is a unit at $\PP$. Summing over the $2^r$ subsets costs
+$O_h(R^{-d_0+\rho\log2})=O_h(R^{-\rho})$. In view of
+\eqref{eq:centered} it remains to bound \eqref{eq:division} for
+nonempty $I$.
+
+\section{The fourth moment after division}\label{sec:rectangle}
+
+Fix a nonempty $I$ and partition the products $z$ into dyads
+$[D,2D)$. Then
+\begin{equation}\label{eq:D}
+ \tfrac12\exp(R^\alpha)\le D\le\exp(rR^\nu),\qquad
+ \#\{D\}\ll R^{\nu+o(1)} .
+\end{equation}
+Each integer corresponds to at most one tuple. Removing the factor
+$1/\VI\le1$, we have to bound expressions of the form
+\begin{equation}\label{eq:fourthform}
+ \frac1{DX}\sum_{D\le z<2D}c_z
+  \sum_{1\le n\le Xz}f(n)g(n+hz)
+ e\big(U_b(\bar z n)+V(n/z)\big),\qquad |c_z|\le D^{-1}.
+\end{equation}
+In fact $|c_z|\le D/z^2$ and each $z$ in the support is a unit
+modulo $b$. We sum only over the support of $c_z$. All such dyads
+have integral endpoints.
+
+\subsection{Two estimates for additive rectangles}
+
+Let $x+y=z+w=s$ with four integers in $[D,2D)$, and put
+$\Delta_j=x^{-j}+y^{-j}-z^{-j}-w^{-j}$ for $j\ge1$. Over the reals,
+\begin{equation}\label{eq:convex}
+ |\Delta_j|\ge\frac{j(j+1)}{(2D)^{j+2}}|x-z|\,|y-z|.
+\end{equation}
+Indeed, $u^{-j}+(s-u)^{-j}$ is symmetric about $s/2$, has derivative
+zero there and second derivative at least $2j(j+1)(2D)^{-j-2}$
+between the extreme entries. Integrate first from $s/2$ and then
+between the radial distances $|x-s/2|$ and $|z-s/2|$. The absolute
+difference of their squares is $|x-z|\,|y-z|$.
+
+\begin{lemma}[Modular reciprocals]\label{lem:mod}
+Let $q\ge1$ be an integer and $1\le j\le k$. The number of triples
+$x,y,z$ as above for which all four entries are units modulo $q$ and
+$\Delta_j\equiv0\pmod q$, with reciprocal powers interpreted modulo
+$q$, is
+\begin{equation}\label{eq:mod}
+ \ll_k D^3(D^{-1/2}+q^{-\delta_k}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The case $q=1$ is immediate. Clearing denominators gives the
+congruence $F(z)\equiv0\pmod q$ with
+\begin{equation}\label{eq:poly}
+ F(Z)=(x^j+y^j)Z^j(s-Z)^j-(xy)^j\big(Z^j+(s-Z)^j\big).
+\end{equation}
+If $q>C'_k D^{4j}$ for a sufficiently large constant, divisibility
+forces $F(z)=0$ in $\ZZ$. By \eqref{eq:convex}, $z=x$ or $z=y$,
+giving $O(D^2)$ triples.
+
+Suppose $q\le C'_kD^{4j}$. Exclude first $(s,q)>q^{1/(2j)}$.
+For each divisor $a\mid q$ above this threshold and fixed $x$, the
+condition $a\mid x+y$ leaves at most $1+D/a$ choices of $y$.
+There are at most $D+1$ choices for $z$. Dividing by $D^3$, the
+excluded contribution is
+\[
+ \ll\tau(q)(D^{-1}+q^{-1/(2j)})
+ \ll_k D^{-1/2}+q^{-1/(4j)}.
+\]
+Here $\tau(q)\ll_\eps q^\eps$ follows by using $v+1\le p^{\eps v}$
+at sufficiently large primes and a fixed multiplicative constant for
+each remaining prime. Take $\eps=1/(8j)$.
+
+For every remaining pair $x,y$, the gcd $g_0$ of $q$ and all
+coefficients of $F$ is at most $(q,s^j)\le(q,s)^j\le q^{1/2}$,
+by the constant coefficient $-(xy)^j s^j$. Suppose $2j+1$ distinct
+integer representatives solve the congruence. They need not be
+distinct modulo $q$. The Vandermonde matrix on these integers times
+the coefficient vector of $F$ is zero modulo $q$. Its adjugate shows
+that each coefficient times the determinant is divisible by $q$.
+Thus the determinant is divisible by $q/g_0\ge q^{1/2}$. Its absolute
+value is positive and at most the diameter raised to $j(2j+1)$.
+Consequently every interval of diameter strictly less than
+$q^{1/(2j(2j+1))}$ contains at most $2j$ roots. Cover $[D,2D)$ by
+$O_j(1+Dq^{-1/(2j(2j+1))})$ such intervals and sum over $x,y$.
+Combining the two contributions gives \eqref{eq:mod} with the
+$\delta_k$ of \eqref{eq:constants}. The content estimate allows odd
+degrees and arbitrary prime powers in the modulus.
+\end{proof}
+
+\subsection{Excluding an intermediate peak}\label{sec:intermediate}
+
+Assume $R^{B_k}<\HH_X(P)\le\exp(R^{0.60})$. Put
+$N=\lceil(4+2h)DX\rceil$. Use a Hermitian matrix $T'$ as in
+\eqref{eq:matrices}, with $N$ coordinates per side, whose upper right
+block has entry
+\[
+ c_z e\big(U_b(\bar z n)+V(n/z)\big)
+ \quad\text{from }n\text{ to }n+hz,\qquad 1\le n\le Xz.
+\]
+All other entries of that block are zero. There are no incidence
+weights. The block inequality in the proof of Lemma~\ref{lem:trace}
+with $H_Y=2hD$, $w_*=1$, $t=4$ and vector norms bounded by $\sqrt N$
+bounds the modulus in \eqref{eq:fourthform} by
+\begin{equation}\label{eq:trace4}
+ \frac{\sqrt3\,N^{3/4}(2hD\,\Tr((T')^4))^{1/4}}{DX}
+ \ll_h\left(\frac{D\,\Tr((T')^4)}{N}\right)^{1/4}.
+\end{equation}
+The cutoff remains in the matrix and can vary with the label.
+
+In the trace the two positive labels $x,y$ and the two negative labels
+$z,w$ satisfy exactly $x+y=z+w$. There are $O(D^3)$ strings from
+either starting copy. Index the four \emph{occurrences} by $u$, with
+sign $\eps_u$, so repeated labels can have distinct offsets. Their
+lower endpoints are $n+c_u$ with $|c_u|\le8hD$, and admissible $n$
+form an interval in $[1,N]$. The phase is the signed sum of
+$U_b(\bar u(n+c_u))+V((n+c_u)/u)$. Its coefficient of $n^j$ is
+\begin{equation}\label{eq:coeff}
+\begin{aligned}
+ &L_j+\beta_j\Delta_j+
+ O_{k,h}\big(\exp(R^{0.60})X^{-j-1}D^{-j}\big),\\
+ &L_j=\sum_u\eps_u\sum_{i=j}^k
+       \binom ij\frac{a_i}{b}\bar u^{\,i}c_u^{\,i-j}.
+\end{aligned}
+\end{equation}
+Indeed a real term of degree $i>j$ contributes
+$O_{k,h}(|\beta_i|D^{-j})$, since the denominator is $u^i$.
+We keep all the higher rational terms in $L_j$.
+
+If the sum over starting vertices has modulus at least $N/R$,
+Lemma~\ref{lem:weyl} gives a common integer $m\le R^{E_k}$. The
+distance of $mL_j$ to an integer is either zero or at least $1/b$.
+The real terms times $m$ and the approximation error together are
+$O_{k,h}(R^{E_k}\exp(R^{0.60})/(XD)^j)=o(1/b)$, since $X\ge e^R$.
+Thus $mL_j$ equals the nearest integer in the approximation. Subtract
+it, divide by $m\ge1$, and multiply by $(XD)^j$ to obtain
+\begin{equation}\label{eq:integer}
+ mL_j\in\ZZ,\qquad
+ X^j|\beta_j|D^j|\Delta_j|\ll_{k,h}R^{E_k}
+ \qquad(1\le j\le k).
+\end{equation}
+The higher real terms cost $O_{k,h}(\exp(R^{0.60})/X)$ after this
+rescaling, regardless of the size of the modular inverses in $L_j$.
+
+If $X^j|\beta_j|>R^{E_k+5}$ for some $j$, then
+\eqref{eq:convex} and \eqref{eq:integer} force $|x-z|<D/R$ or
+$|y-z|<D/R$ for large $R$. Otherwise their product would be at least
+$D^2/R^2$. By \eqref{eq:D} this leaves $O(D^3/R)$ triples.
+
+In the remaining case let $b_j$ be the reduced denominator of $a_j/b$
+and put $F_j=\prod_{i>j}b_i$. If $b_j\le F_jR^{G_k}$ for every $j$,
+then descending induction gives
+$\prod_{i=1}^k b_i\le R^{(2^k-1)G_k}$. Each step squares the preceding
+bound and multiplies by $R^{G_k}$. Using this product as a common
+multiplier in the height and $X^j|\beta_j|\le R^{E_k+5}$ would give
+\[
+ \HH_X(P)\le R^{(2^k-1)G_k+E_k+5}<R^{B_k},
+\]
+a contradiction. Choose a violating $j$. Multiplying $mL_j$ by $F_j$
+clears all higher rational coefficients. The numerator of $a_j/b$ in
+lowest terms is a unit modulo $b_j$, and $\bar u$ reduces to the
+inverse of $u$ there. Hence
+\[
+ \Delta_j\equiv0\pmod{q_m},\qquad
+ q_m=\frac{b_j}{\gcd(b_j,mF_j)}>R^{G_k-E_k}.
+\]
+All four labels are units modulo $q_m$. Summing \eqref{eq:mod} over
+the possible multipliers bounds the number of exceptional strings by
+\[
+ \ll_k D^3 R^{E_k}
+       \left(D^{-1/2}+R^{-\delta_k(G_k-E_k)}\right)
+ \ll_k D^3/R
+\]
+by \eqref{eq:constants} and \eqref{eq:D}.
+
+In either case use $N$ for the exceptional sums and $N/R$ for all
+others. Each product of weights has modulus at most $D^{-4}$.
+Consequently $\Tr((T')^4)/N\ll_{k,h}1/(DR)$, giving
+$O_{k,h}(R^{-1/4})$ in \eqref{eq:trace4}. The dyads and at most
+$2^r$ subsets cost $R^{\nu+\rho\log2+o(1)}$, and
+$1/4-\nu-\rho\log2>\rho$. Together with \eqref{eq:centered},
+the incidence errors in Section~\ref{sec:division} and the prime
+reduction, this proves Theorem~\ref{thm:finite}(i) in the intermediate
+range. Section~\ref{sec:large} covered all larger heights.
+
+\section{Small height and short exponential sums}\label{sec:small}
+
+Suppose $\HH_X(P)\le R^\sigma$ and the distance hypothesis of
+Theorem~\ref{thm:finite}(ii) holds. In \eqref{eq:split} both $b$ and
+every $X^j|\beta_j|$ are at most $R^\sigma$. For
+\eqref{eq:fourthform} we need a Fourier estimate allowing arbitrary
+arguments of the coefficients $c_z$. The number of dyads in
+\eqref{eq:D} makes it important to keep the sparseness of their
+support.
+
+\begin{lemma}[A sieve for rectangles]\label{lem:sieve}
+Put $\alpha'=0.00999$ and $Z=\exp(R^{\alpha'})$. For $D$ as in
+\eqref{eq:D}, the number of triples $x,y,z\in[D,2D)$ with
+$w=x+y-z\in[D,2D)$ and all four entries free of prime factors
+$\le Z$ is
+\begin{equation}\label{eq:sieve}
+ \ll D^3 R^{-4\alpha'} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Drop the range condition on $w$. For each prime $5\le p\le Z$,
+the union of the four hyperplanes given by the vanishing of
+$x,y,z,x+y-z$ modulo $p$ has density $d_p$ with
+\[
+ 4/p-6/p^2\le d_p\le4/p.
+\]
+Indeed every pair of the defining linear forms is independent.
+Use the upper Bonferroni inequality through the largest even integer
+$u\le1000l$ for the events of lying in these unions. For a selected
+product $m$ of distinct primes at most $m^3$ classes modulo $m$ occur.
+Each class contributes
+$D^3/m^3+O(D^2/m^2+D/m+1)$ points. The Chinese remainder theorem
+makes the main term $D^3\prod_{p\mid m}d_p$. Since $\alpha'<\alpha$,
+$m\le Z^u=D^{o(1)}$ uniformly in \eqref{eq:D}. Even summing the crude
+errors over all integers through $Z^u$ costs
+$O(D^2Z^{4u})=o(D^3 R^{-4\alpha'})$.
+
+In the independent model the truncated probability is at most
+\[
+ \prod_{5\le p\le Z}(1-d_p)
+ +\frac{\big(\sum_{5\le p\le Z} d_p\big)^{u+1}}{(u+1)!}
+ \ll(\log Z)^{-4}+R^{-10}.
+\]
+In fact $\sum d_p=4\log\log Z+O(1)\le l$ by Mertens, and
+$(u+1)!\ge((u+1)/e)^{u+1}$. This proves \eqref{eq:sieve}.
+\end{proof}
+
+\subsection{Fourier mass on short arcs}
+
+For any subset of the allowed $z$ in a dyad, write
+$B(\theta)=\sum_z c_z e(\pm hz\theta)$, taking either sign throughout.
+By orthogonality and Lemma~\ref{lem:sieve},
+\begin{equation}\label{eq:energy}
+ \int_{\TT}|B(\theta)|^4\,d\theta\ll D^{-1} R^{-4\alpha'} .
+\end{equation}
+Indeed the frequency relation is $x+y=z+w$ since $h\ne0$,
+each weight has modulus at most $1/D$, and every prime in a product
+$z$ exceeds $Z$.
+
+Take $U=\lceil(4+2h)XD\rceil$. Let $a$ denote the distinguished
+modified factor, restricted to $[1,U]$ and extended by zero elsewhere
+when taking Fourier transforms. By \eqref{eq:D} we have
+$X\le U\le T_R$, since $rR^\nu=o(R^{1/50})$, and
+\[
+ Q_*=\min\{(\log U)^{1/125},(\log D)^5\}\le Q_R
+\]
+since $5\nu<0.06$. Thus $M_a(U;Q_*,U)\ge0.07l$ for the underlying
+multiplicative function. Indeed restrict the nonnegative prime sum
+to $p\le X$ and enlarge the test family to $Q_R,T_R$.
+Applying \eqref{eq:mrt} with $H=D$ gives
+\begin{equation}\label{eq:local}
+ \sup_{\xi\in\TT}\int_{\|\theta-\xi\|\le1/(4D)}
+        |\widehat a(\theta)|^2\,d\theta\ll U R^{-1/700},
+ \qquad \widehat a(\theta)=\sum_n a(n)e(n\theta).
+\end{equation}
+To see this, multiply $\widehat a$ by
+$\sum_{j=0}^{D-1}e(-j(\theta-\xi))$, whose modulus on the arc is at
+least $2D/\pi$ by the geometric sum formula. Parseval bounds the
+integral in \eqref{eq:local} by
+\[
+ \frac{\pi^2}{4D^2}
+ \sum_m\left|\sum_{j=0}^{D-1}a(m+j)e(j\xi)\right|^2.
+\]
+Bound one factor by $D$. Each full window occurs in the integral of
+\eqref{eq:mrt} for $m-1<x<m$, up to a constant phase, and at most
+$2D$ truncated windows cost $O(D)$ after normalization. The three
+terms of \eqref{eq:mrt} are bounded respectively by $R^{-0.07/20}$,
+$O(lR^{-\alpha})$ and $R^{-1/700}$. Since $D/U\ll X^{-1}$, these
+estimates prove \eqref{eq:local}.
+
+For any trigonometric polynomial $C$ of degree at most $4hD$, partition
+$\TT$ into $4D$ equal intervals $J'$. On each interval the supremum
+of $|C|^2$ is at most its mean plus the integral of
+$\big|(|C|^2)'\big|$. Cauchy--Schwarz and Parseval give
+\[
+ \sum_{J'}\sup_{J'}|C|^2
+ \le4D\|C\|_2^2+2\|C\|_2\|C'\|_2\ll_h D\|C\|_2^2 .
+\]
+Take $C=B^2$. Each interval lies in an arc of \eqref{eq:local},
+so \eqref{eq:energy} and \eqref{eq:local} yield
+\begin{equation}\label{eq:fourier}
+ \int_{\TT}|B|^4|\widehat a|^2\ll_h U R^{-1/700-4\alpha'},
+ \qquad
+ \|B\widehat a\|_2\ll_h\sqrt U R^{-1/2800-\alpha'} .
+\end{equation}
+For the second bound use Cauchy--Schwarz with respect to
+$|\widehat a|^2d\theta$, a measure of mass at most $U$. Thus for
+any sequence $b_0$ of modulus at most one supported in $[1,U]$,
+Parseval and Cauchy--Schwarz give
+\[
+ \left|\sum_v b_0(v)\sum_z c_z a(v\pm hz)\right|
+ \le \sqrt U\,\|B\widehat a\|_2
+ \ll_h U R^{-1/2800-\alpha'},
+\]
+where the sign in $B$ is chosen opposite to the translation.
+
+\subsection{Moving cutoffs and the end of the finite-scale proof}
+
+Partition $[D,2D)$ into $m_0=\lceil R^{0.0001}\rceil$ equal pieces,
+and further into classes modulo $b$. If the distinguished factor is
+$g$, keep $v=n$, translating by $hz$ inside $g$. If it is $f$, put
+$v=n+hz$, translating by $-hz$ inside $f$. In the latter coordinates
+the cutoff and phase become
+\[
+ hz<v\le(X+h)z,\qquad U_b(\bar z v-h)+V(v/z-h)
+\]
+with the phase understood modulo one. This uses $\bar z z\equiv1
+\pmod b$. In both cases the rational phase, as a function of the
+unshifted variable, is fixed within a class of $z$.
+
+In each piece replace $z$ by its left endpoint only in the cutoff and
+the real drift. The symmetric difference of the intervals has
+$O_h(XD/m_0+1)$ integers. On their intersection the change of the
+argument of $V$ is $O_h(X/m_0)$, and $|V'|\ll_{k,h} R^\sigma/X$
+on the relevant interval of size $O_h(X)$. The exponential therefore
+changes by $O_{k,h}(R^\sigma/m_0)$. If a translated argument falls
+below one on an added interval, the zero extension gives the same
+bound for the cutoff error. The translation $\pm hz$ itself remains
+unchanged. Summing over all dyads for a fixed $I$, the normalized
+error in \eqref{eq:division} is
+\[
+ \ll_{k,h}\left(\frac{R^\sigma}{m_0}+\frac1X\right)
+       \frac1{\VI}\sum_z\frac1z
+ =O_{k,h}(R^{\sigma-0.0001}+1/X).
+\]
+Here $\sum_z1/z=\VI$ by independent factorization over the bands.
+
+For each piece and class, the other multiplicative factor, the fixed
+interval and the resulting phase together give a sequence $b_0$ as
+above. Apply \eqref{eq:fourier}, divide by $DX$ as in
+\eqref{eq:fourthform}, and sum over at most $m_0 b$ choices per dyad.
+Using \eqref{eq:D}, the total bound over nonempty subsets, including
+the preceding errors, is
+\begin{equation}\label{eq:budget}
+ \ll_{k,h} R^{\rho\log2+o(1)}
+ \left(R^{\sigma-0.0001}
+       +R^{\nu+0.0001+\sigma-\alpha'-1/2800}\right)
+ \ll R^{-\rho}.
+\end{equation}
+Indeed after adding $\rho\log2$ the two exponents are both less than
+$-0.00008$, using $\nu=0.01+2^{-20}$ and $\log2<3/4$.
+Equations~\eqref{eq:centered} and \eqref{eq:division}, the incidence
+error and the prime reduction now give the small-height assertion.
+
+Finally, for $\HH_X(P)>R^\sigma$ apply part~(i) of
+Theorem~\ref{thm:finite} at $R'=R^{\sigma/B_k}$. Its threshold is
+exactly $R^\sigma$, and $(R')^{-\rho}=R^{-c_k}$. Bounded $R'$ is
+covered by increasing the constant. The exponent $\sigma/B_k$ is the
+largest rescaling exponent for which the two height ranges meet.
+This proves \eqref{eq:uniform} and completes Theorem~\ref{thm:finite}.
+
+\section{Affine forms, progressions and logarithmic averages}\label{sec:affine}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}]
+We first implement a change of scale without dividing by any local
+function value. For fixed $d\ge1$ define $f^{[d]}$ multiplicatively,
+with value one at $1$, unchanged local values away from $d$, and,
+at $p^v\Vert d$,
+\[
+ f^{[d]}(p^j)=
+ \begin{cases}
+  0,&1\le j<v,\\
+  f(p^{j-v}),&j\ge v .
+ \end{cases}
+\]
+Inspection at each prime gives $f^{[d]}(dn)=f(n)$ even if $(d,n)>1$.
+Every squared distance changes by at most $2\sum_{p\mid d}1/p$.
+In particular this operation preserves strong aperiodicity.
+
+Exchange the two forms and their functions if necessary so that
+$h=a_1b_2-a_2b_1>0$. Denote the functions in this order by $f,g$.
+Set
+\[
+ m=a_2(a_1n+b_1),\qquad m+h=a_1(a_2n+b_2).
+\]
+The product becomes $f^{[a_2]}(m)g^{[a_1]}(m+h)$. Up to a fixed
+number of initial terms, the positive $m$ run through the progression
+$m\equiv a_2b_1\pmod{a_1a_2}$ up to $X'=a_1a_2 X+a_2b_1$.
+Replace the phase by $P((m-a_2b_1)/(a_1a_2))$. The progression
+indicator is a sum of linear characters of total coefficient mass
+one, by the identity
+\[
+ \ind_{m\equiv b'\bmod a}=\frac1a\sum_{j=0}^{a-1}
+ e\big(j(m-b')/a\big).
+\]
+Since $k\ge1$, each resulting polynomial still has degree at most
+$k$. Applying \eqref{eq:limit} in the appropriate order proves the
+qualitative assertion, uniformly in the partner.
+
+For $\mu$ or $\lambda$, take $R=\log X'$ and define $T_R,Q_R$ at
+$X'$. The lower bound following \eqref{eq:mrt} at $T_R$ with
+$\eps=1/12$ gives at least $\tfrac14\log\log T_R-O(1)$, since
+$Q_R\le(\log T_R)^{1/125}$. Restricting to primes through $X'$ loses
+at most $2\sum_{X'<p\le T_R}1/p=o(1)$ by Mertens, since
+$R^{1/50}=o(\log X')$. The local change costs $O_{a_i}(1)$.
+Thus the distinguished distance squared is at least $(\log R)/10$
+for large $X'$. Now \eqref{eq:uniform} and $X'\asymp X$ give
+\eqref{eq:affine}. The same lower bound at $U$ establishes strong
+aperiodicity of $\mu$ and $\lambda$.
+\end{proof}
+
+The affine substitution also preserves escaping height. For a
+transformed phase $P_*$ including one of the rational linear
+characters, we have
+\[
+ \HH_X(P)\le C_{a_i,b_i,k}\HH_{X'}(P_*).
+\]
+Indeed substitute $m=a_1a_2 n+a_2 b_1$ back, multiplying the
+minimizing denominator for $P_*$ by $a_1a_2$ to clear the character.
+The integer parts of the multiplied coefficients stay integral.
+An error $O(\HH_{X'}(P_*)(X')^{-j})$ in degree $j$ contributes
+$O_{a_i,b_i,k}(\HH_{X'}(P_*)X^{-i})$ to each degree $1\le i\le j$.
+Part~(i) therefore applies to each transformed phase whenever
+$\HH_X(P)\to\infty$.
+
+\begin{corollary}[Progression criterion]\label{cor:progression}
+For fixed $f,g,h$ and $k\ge1$, uniform cancellation over
+$\deg P\le k$ is equivalent to
+\[
+ \sum_{\substack{1\le n\le X\\n\equiv a\bmod q}}
+ f(n)g(n+h)=o(X)
+ \quad\text{for every fixed }q\ge1,\ a\in\ZZ.
+\]
+The same equivalence holds for the two forms of
+Theorem~\ref{thm:affine}.
+\end{corollary}
+
+\begin{proof}
+One direction is finite Fourier inversion. Conversely a persistent
+peak has, along a subsequence, fixed rational centers and errors
+$O(X^{-j})$ for all nonconstant coefficients, by
+Theorem~\ref{thm:finite}(i) and the preceding affine comparison.
+Discard the constant phase. The rational weight is fixed and periodic,
+and the exponential of the remaining polynomial has bounded total
+variation on $[1,X]$ by differentiation. The progression hypothesis
+makes the prefix sums with the periodic weight $o(X)$ uniformly for
+prefixes up to $X$. Indeed above any sufficiently large fixed threshold
+the bound is an arbitrarily small multiple of the prefix length,
+and shorter prefixes have bounded sums. Partial summation now
+contradicts the peak.
+\end{proof}
+
+\begin{corollary}[Logarithmic averages]\label{cor:log}
+The conclusions of \eqref{eq:limit} and Theorem~\ref{thm:affine}
+hold for the averages $(\log X)^{-1}\sum_{n\le X}(\cdot)/n$,
+with bound $O_{a_i,b_i,k}((\log X)^{-c_k})$ in the sign cases.
+\end{corollary}
+
+\begin{proof}
+Fix the functions and polynomial at the terminal length and use them
+in every prefix. If the uniform prefix bound is $t\epsilon(t)$,
+partial summation bounds the absolute unnormalized logarithmic sum
+by $\epsilon(X)+\int_1^X\epsilon(t)\,dt/t$. Divide by $\log X$.
+The result follows for $\epsilon(t)\to0$ and, since $0<c_k<1$,
+with the stated rate for $\epsilon(t)\ll(\log(2t))^{-c_k}$.
+\end{proof}
+
+\section{Obstructions and the range of the distance test}\label{sec:obst}
+
+\begin{remark}[Periodic and Archimedean obstructions]\label{rem:obst}
+For fixed real $u$ the pair $n^{iu},n^{-iu}$ has product at $n,n+h$
+tending to one. Multiplying the two factors by $\chi,\bar\chi$ for
+a character modulo $q\mid h$ gives limiting mean $\varphi(q)/q$.
+A rational phase can also reveal a mean invisible at zero frequency.
+For the quadratic character $\chi_5$ modulo $5$ and $g=1$, the
+untwisted mean is zero, whereas at $P(n)=n^2/5$ it is
+\[
+ \frac{2}{5}\big(e(1/5)-e(4/5)\big)\ne0.
+\]
+Thus localization leaves genuine arithmetic obstructions at bounded
+height. The distance condition is sufficient for cancellation, while
+the progression criterion distinguishes individual fixed pairs.
+\end{remark}
+
+\begin{proposition}[Divergence along a subsequence]\label{prop:subseq}
+There is a completely multiplicative $f$ of modulus one and there are
+sequences $Y_j,X_j\to\infty$ such that $M_f(Y_j;j,Y_j)>j$ but
+$S_{X_j}(f,\bar f;0,h)\to1$.
+\end{proposition}
+
+\begin{proof}
+We adapt the construction in \cite[Appendix~B]{MRT}. Having fixed
+the values at an initial segment of the primes, extend them by $-1$
+through $Y_j$. Choose $Y_j$ large enough that $M_f(Y_j;j,Y_j)>j$.
+This is possible by the lower bound following \eqref{eq:mrt}, since
+the older values cost a fixed amount at this stage. The logarithms
+of finitely many distinct primes are linearly independent over
+$\mathbb Q$ by unique factorization. Kronecker's theorem for a
+continuous flow therefore gives arbitrarily large $u_j>Y_j$ with
+\[
+ |p^{iu_j}-f(p)|\le
+ \left(j\left(1+\sum_{p'\le Y_j}\frac1{p'-1}\right)\right)^{-1}
+ \qquad(p\le Y_j).
+\]
+Set $X_j=\lfloor u_j^2\rfloor$ and $f(p)=p^{iu_j}$ for
+$Y_j<p\le X_j+h$, and start the next stage beyond this prefix.
+
+Telescoping the prime factors of $n$ bounds $|f(n)-n^{iu_j}|$ by
+the sum of the prime errors with multiplicity. For any length $L$
+the mean exponent of $p$ is at most
+$L^{-1}\sum_{a\ge1}\lfloor L/p^a\rfloor\le1/(p-1)$.
+Thus the mean error through $X_j+h$ is at most $1/j$, and on either
+interval of length $X_j$ used in the correlation it is at most
+$(1+h/X_j)/j$. For $n>X_j^{3/4}$ we have
+\[
+ n^{iu_j}(n+h)^{-iu_j}=1+O_h(u_jX_j^{-3/4}).
+\]
+The discarded initial segment has density $O(X_j^{-1/4})$.
+This proves the asserted limit. In particular, for every fixed
+modulus bound the scale-wise infima diverge along $Y_j$. The distance
+to each single fixed character twist even diverges along the full
+sequence of lengths, by monotonicity of the sum for that test.
+\end{proof}
+
+\begin{proposition}[Height at a single scale]\label{prop:moving}
+Let $h=1$, $f_X(n)=n^{10iX}$ and $g_X=\overline{f_X}$. Then
+$M_{f_X}(X;Q,X)\to\infty$ for every fixed $Q$, while
+\[
+ S_X(f_X,g_X;0,1)\longrightarrow
+ \int_0^1\exp(-10i/u)\,du\ne0 .
+\]
+\end{proposition}
+
+\begin{proof}
+The product at $n,n+1$ is $\exp(-10iX\log(1+1/n))$. On $n/X$
+bounded away from zero the integrands converge uniformly after
+rescaling, and the remaining portion is bounded by its relative
+length. This gives the integral. Substituting $v=1/u$ turns it into
+$\int_1^\infty v^{-2}\exp(-10iv)\,dv$. Integrating by parts twice
+gives a first boundary term of modulus $1/10$, a second of modulus
+$2/100$ and a remainder bounded by
+$(6/100)\int_1^\infty v^{-4}\,dv=2/100$. Its modulus is therefore
+at least $1/10-4/100>0$.
+
+For the distance put $s=1+1/\log X$. We prove uniformly for
+$9X\le|\tau|\le11X$, $q\le Q$ and characters $\chi\bmod q$ that
+\begin{equation}\label{eq:large-height}
+ \left|\sum_{n\ge1}\chi(n)n^{-s+i\tau}\right|=o_Q(\log X).
+\end{equation}
+The tail beyond $X^2$ is $O_Q(1)$. Indeed write
+$\sum_{n\le y}\chi(n)=c y+O_Q(1)$ by periodicity and integrate by
+parts. The main integral has denominator $s-1-i\tau$, and the
+error is $O_Q((1+|\tau|)X^{-2s})$. The range below $X^\eps$ costs
+$O(1+\eps\log X)$.
+
+Fix $0<\eps<1$, an integer $j>2/\eps$ and a real $a$ with
+$1/(j+1)<a<1/j$. In each dyad $[D,2D]\subset[X^\eps/2,2X^2]$
+meeting the middle range use consecutive blocks of length
+$H=\lfloor DX^{-a}\rfloor$, allowing a shorter last one.
+On each block expand $\tau\log n/(2\pi)$ at its left endpoint
+through degree $j$. The error is $O_j(X^{1-(j+1)a})=o(1)$.
+The leading coefficient has absolute value $\asymp_j XD^{-j}=o(1)$,
+whereas its absolute value times $H^j$ is $\asymp_j X^{1-aj}$,
+which tends to infinity uniformly. Expand $\chi$ in the finitely many
+linear characters of its period. These do not change the leading
+coefficient. Lemma~\ref{lem:weyl} on a translated block with $N=H$
+shows that every interval sum of the resulting phases is
+$o_{\eps,Q}(H)$. Indeed a fixed positive fraction of $H$ would give
+a bounded positive multiplier taking the leading coefficient within
+$O_{\eps,Q}(H^{-j})$ of an integer. That integer would have to be
+zero, contradicting the second size estimate.
+
+Summing the blocks gives $o_{\eps,Q}(D)$ for every dyadic partial
+sum of $\chi(n)n^{i\tau}$. Partial summation against $n^{-s}$ and
+summation over $O(\log X)$ dyads, followed by $\eps\downarrow0$,
+prove \eqref{eq:large-height}.
+
+Absolute convergence of the Euler product at $s>1$ gives
+\[
+ \log\left|\sum_{n\ge1}\chi(n)n^{-s+i\tau}\right|
+ =\operatorname{Re}\sum_{p\le X}\chi(p)p^{-1+i\tau}+O(1).
+\]
+The higher powers are absolutely summable. Changing the exponent
+through $X$ costs at most $\sum_{p\le X}(\log p)/(p\log X)=O(1)$.
+For the prime tail use Chebyshev's bound and partial summation,
+since $\int_X^\infty y^{-s}\,dy/\log y=O(1)$ by the substitution
+$\log y=v\log X$. By Mertens the squared distance for a test
+$\chi n^{iu}$ is therefore $\log\log X$ minus the logarithm on the
+left with character $\bar\chi$ and $\tau=10X-u$, up to $O(1)$.
+For $|u|\le X$, \eqref{eq:large-height} makes this difference tend
+uniformly to infinity. This proves the proposition and explains the
+enlarged height $T_R$ in the finite-scale theorem.
+\end{proof}
+
+\section{Disjointness over a unipotent base}\label{sec:dynamics}
+
+We prove Theorem~\ref{thm:dyn}. In this section $r$ denotes the
+nilpotence index bound in that theorem. Write $N_0=A-I$.
+The binomial formula and summation of binomial coefficients give
+\begin{equation}\label{eq:orbit}
+ S^n y=\sum_{i=0}^{r-1}\binom ni N_0^i y+
+       \sum_{i=0}^{r-1}\binom n{i+1}N_0^i b .
+\end{equation}
+Indeed $S^ny=A^ny+\sum_{j=0}^{n-1}A^j b$ and
+$\sum_{j=0}^{n-1}\binom ji=\binom n{i+1}$. All multipliers here
+are integers, so the identity holds in the given compact group.
+
+\subsection{Shifted correlations on the base}
+
+For a continuous character $\chi$ choose real arguments modulo one
+for its values on the finitely many group elements on the right of
+\eqref{eq:orbit}. Then $\chi(S^ny)=e(P_y(n))$ with
+$\deg P_y\le r$. Uniformity in the coefficients makes any continuous
+choice of arguments in $y$ unnecessary. For distinct fixed integers
+$j,l'\ge0$ and every $G\in C(Y)$ we claim
+\begin{equation}\label{eq:base}
+ \sup_{y\in Y}\left|\frac1N\sum_{n=1}^N
+ f(n+j)\overline{f(n+l')}G(S^ny)\right|\longrightarrow0.
+\end{equation}
+For a character, translate the index by $\min(j,l')$, at a cost of
+at most $2\min(j,l')$ endpoint terms, and translate the polynomial
+by the same change of variable. Apply \eqref{eq:limit} with gap
+$|j-l'|$. Conjugation preserves strong aperiodicity by conjugating the
+test character and negating its height parameter. The characters
+separate points of $Y$ and are closed under multiplication and
+conjugation. Stone--Weierstrass gives uniform density of their linear
+span, proving \eqref{eq:base}. The inclusion of the constant character
+here requires genuine shifted correlations.
+
+\subsection{A second moment over a fiber cover}
+
+Normalize $\|F\|_\infty\le1$. Given $\eta>0$, choose $\eps>0$ so that
+$d(z,z')<\eps$ implies $|F(z)-F(z')|<\eta$. Fix $H\ge1$ and abbreviate
+$m_H=m_H(\eps)$. If a union $V$ of at most $m_H$ open $d_H$-balls
+covers $\pi^{-1}(y)$, it also covers every fiber over
+$Y\setminus\pi(Z\setminus V)$. This is an open neighborhood of $y$,
+since the balls are open in $Z$ by continuity of the iterates and
+$\pi(Z\setminus V)$ is compact. Choose finitely many such
+neighborhoods $U_i$ covering $Y$, with centers $z_{ia}$,
+$1\le a\le m_i\le m_H$. Take continuous $\rho_i\ge0$ with
+$\sum_i\rho_i=1$ and $\{\rho_i>0\}\subset U_i$. One can normalize
+the distances to the complements, using $1$ for an empty complement.
+
+For $y=\pi z$ write
+\[
+ C_z(n)=\frac1H\sum_{j=0}^{H-1}f(n+j)F(T^{n+j}z),\qquad
+ B_{ia}(n)=\frac1H\sum_{j=0}^{H-1}f(n+j)F(T^jz_{ia}).
+\]
+Shifting the endpoints by $j$ changes the average by at most $2j/N$.
+If $\rho_i(S^ny)>0$, then $T^nz$ belongs to a ball about one of the
+centers $z_{ia}$. Consequently
+$|C_z(n)|\le\eta+\max_a|B_{ia}(n)|$. Average over $i,n$ with weights
+$\rho_i(S^ny)/N$, bound the maximum by the Euclidean norm, and use
+Cauchy--Schwarz. This gives
+\begin{equation}\label{eq:fiber}
+\begin{split}
+ &\left|\frac1N\sum_{n=1}^N f(n)F(T^nz)\right|\\
+ &\quad\le \frac{2H}{N}+\eta+
+ \left(\frac1N\sum_{n=1}^N\sum_i\rho_i(S^ny)
+              \sum_{a=1}^{m_i}|B_{ia}(n)|^2\right)^{1/2}.
+\end{split}
+\end{equation}
+Every off-diagonal term in the expansion under the root is a
+correlation in \eqref{eq:base} with $G=\rho_i$, multiplied by
+$H^{-2}F(T^j z_{ia})\overline{F(T^{l'}z_{ia})}$. There are finitely
+many terms for fixed $H$, so their sum tends to zero uniformly.
+The diagonal is at most $m_H/H$ because the $\rho_i$ sum to one.
+Taking the supremum over $z$ and then the upper limit in $N$ gives
+at most $\eta+\sqrt{m_H/H}$. Letting $H\to\infty$ and then
+$\eta\downarrow0$ proves \eqref{eq:disj}.
+
+\subsection{Entropy and continuous skew products}
+
+Choose a compatible metric on $Y$ and fix $\tau>0$. By character
+separation and compactness of the pairs at distance at least $\tau$,
+there are finitely many characters and a $\delta>0$ such that for
+each such pair some chosen character has argument gap greater than
+$\delta$ modulo one. Indeed each pair admits a separating character
+and an open neighborhood on which half its gap still separates.
+Take a finite subcover and the minimum of these positive half gaps.
+If the set of pairs is empty, one base set suffices.
+
+For each chosen character group the terms of \eqref{eq:orbit} in the
+binomial basis $\binom ni$, $0\le i\le r$. Partition each of the
+$r+1$ coefficient circles into the least number of equal intervals
+of length at most
+\[
+ \frac{\delta}{2(r+1)(N+1)^r}.
+\]
+Points in common boxes for all the characters have argument gaps at
+most $\delta/2$ through time $N-1$, since $\binom ni\le(N+1)^r$ there.
+Thus $O_\tau((1+N)^{C_\tau})$ sets of orbit diameter at most $\tau$
+cover the base.
+
+For fixed $H,\eps$ choose $\tau$ smaller than a Lebesgue number of
+the cover by the $U_i$. At times $0,H,2H,\ldots<N$, each base set
+maps inside a single $U_i$ chosen for that set and time. Above the
+base set, record a center that tracks the orbit in each successive
+block. There are at most $m_H^{\lceil N/H\rceil}$ records. Two points
+with a common record have $d_N$-distance at most $2\eps$. Taking a
+representative for each nonempty record gives
+\[
+ N(Z,d_N,3\eps)\ll_\tau (1+N)^{C_\tau}m_H^{\lceil N/H\rceil}.
+\]
+For this fixed $H$ the upper exponential growth rate is at most
+$\log(m_H)/H$. Let $H\to\infty$ and then $\eps\downarrow0$. This
+proves zero topological entropy.
+
+For a skew product with isometries of a fixed compact metric fiber,
+a finite $\eps$-net in that fiber works for every $H$ in the product
+metric. To treat all torus rotations at once, adjoin the rotation
+vector as a fixed coordinate. The map
+\[
+ (\alpha,x,y)\longmapsto(\alpha,x+\alpha,y+\phi(x))
+\]
+has base $(\alpha,x)\mapsto(\alpha,x+\alpha)$ with $(A-I)^2=0$.
+Its fiber maps are translations, hence isometries for the usual
+torus metric. Apply \eqref{eq:disj} to the observable independent of
+$\alpha$. More generally the map $(b,y)\mapsto(b,Ay+b)$ has
+nilpotence index at most $r+1$ after subtracting the identity, since
+its $j$-th difference power for $j\ge1$ sends $(b,y)$ to
+$(0,N_0^j y+N_0^{j-1}b)$. The same argument works for a continuous
+family with a common fiber net. This completes the proof of
+Theorem~\ref{thm:dyn}.
+
+\begin{remark}[An expanding fiber]\label{rem:five}
+Continuity of the fiber maps alone permits the system
+$(x,y)\mapsto(x+\alpha,5y\bmod1)$ on $\TT^2$. Choose the base-five
+expansion of $y$ with first digit zero and digit $n+1$ equal to $1$
+when $\lambda(n)=1$ and $3$ when $\lambda(n)=-1$. A continuous
+function on the circle equal to $1$ on $[1/5,2/5]$ and to $-1$ on
+$[3/5,4/5]$ reads $\lambda(n)$ at $5^ny\bmod1$. Its product with
+$\lambda(n)$ has average one for every length. In fact the $2^H$
+choices of the first $H$ digits from $\{1,3\}$, followed by a fixed
+tail, give fiber points separated by at least $1/5$ in $d_H$ for
+the usual circle metric. This exhibits the failure of the covering
+hypothesis.
+\end{remark}
+
+\section{Finite checks}\label{sec:checks}
+
+The companion \texttt{verify\_general\_mult\_poly\_chowla.py} uses the
+Python standard library. In its full mode it checks the rational
+exponent budgets, including the two losses balanced by $d_0$, the
+sieve and short-sum margins, and the recursions and rescaling in
+\eqref{eq:constants} through degree $48$. It compares the expansion
+of \eqref{eq:center} with \eqref{eq:division} coefficient by
+coefficient as formal sums indexed by phases in $\mathbb Q/\ZZ$.
+Diagonal similarity by the square roots of the vertex weights and
+clearing a common denominator allow exact trace calculations with
+Gaussian integers. Direct walk enumeration gives a second calculation
+of these moments.
+
+The full checks include $7{,}803$ closed walks, $13{,}530$ reciprocal
+rectangle cases and $70$ negative controls. They test residue counts,
+simultaneous returns, triangular changes of coefficients, real and
+modular reciprocal identities, the affine substitution and
+\eqref{eq:orbit}. Averaging over a finite product of fourth roots of
+unity tests the diagonal estimate in \eqref{eq:fiber}.
+
+One walk illustrates why \eqref{eq:resonance} cannot be replaced by
+pairing equal labels. Take $p=3037$, $q=3323$. Concatenate $p$ copies
+of the alternating rectangle $p(17,11,13,19)$ and $q$ copies of the
+reversed rectangle $q(19,13,11,17)$, each starting with a positive
+step and with $h=1$. A common start $v$ is divisible by $17\cdot19pq$
+and satisfies $v+17p\equiv0\pmod{11}$ and $v+6p\equiv0\pmod{13}$.
+These conditions also work for the reversed rectangle because
+$q-p=2\cdot11\cdot13$. All labels lie in $[32768,65536)$. Put
+\[
+ s_j=17^{-j}-11^{-j}+13^{-j}-19^{-j}.
+\]
+The signed reciprocal sum is $(p^{1-j}-q^{1-j})s_j$. It vanishes
+at $j=1$ although the positive and negative labels are disjoint.
+The full check follows the incidences, charges and return assignments
+on this $25{,}440$-step walk. This is a finite test of the return
+argument, independent of the asymptotic sampling in
+Lemma~\ref{lem:good}.
+
+Numerical examples through $X=100{,}000$ include a continuous circle
+cocycle, the obstructions of Section~\ref{sec:obst} and the complex
+function $\lambda(n)\chi_5(n)n^{1.75i}$. The latter is strongly
+aperiodic, since the fixed character and height shift can be absorbed
+in the tests for $\lambda$ with modulus at most $5Q$ and height at
+most $X+1.75$, at bounded local cost. The computations check finite
+identities and parameter inequalities. The estimates for arbitrary
+degree, the limiting arguments and the application of \eqref{eq:mrt}
+are analytic parts of the proof.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{Quantitative}
+Anonymous,
+\href{https://github.com/Visio-Vanitas/all-scales-eps-elliott}{\emph{Uniform quantitative binary Elliott correlations and unconditional all-scales Erd\H{o}s--Pomerance--S\'ark\"ozy asymptotics}},
+preprint, 2026.
+
+\bibitem{FH17}
+N.~Frantzikinakis and B.~Host,
+\href{https://doi.org/10.1090/jams/857}{\emph{Higher order Fourier analysis of multiplicative functions and applications}},
+J. Amer. Math. Soc. \textbf{30} (2017), no.~1, 67--157.
+
+\bibitem{FH18}
+N.~Frantzikinakis and B.~Host,
+\href{https://doi.org/10.4007/annals.2018.187.3.6}{\emph{The logarithmic Sarnak conjecture for ergodic weights}},
+Ann. of Math. (2) \textbf{187} (2018), no.~3, 869--931.
+
+\bibitem{FH21}
+N.~Frantzikinakis and B.~Host,
+\href{https://academic.oup.com/imrn/article-abstract/2021/8/6077/5354232}{\emph{Furstenberg systems of bounded multiplicative functions and applications}},
+Int. Math. Res. Not. IMRN (2021), no.~8, 6077--6107.
+
+\bibitem{HWY}
+W.~Huang, Z.~Wang and X.~Ye,
+\href{https://doi.org/10.1016/j.aim.2019.03.007}{\emph{Measure complexity and M\"obius disjointness}},
+Adv. Math. \textbf{347} (2019), 827--858.
+
+\bibitem{Hughes}
+S.~D.~Hughes,
+\emph{Two-point Chowla and multiplicative functions at shifted primes},
+preprint, 2026, \href{https://arxiv.org/abs/2612.15815}{arXiv:2612.15815}.
+
+\bibitem{MRT}
+K.~Matom\"aki, M.~Radziwi\l\l{} and T.~Tao,
+\href{https://doi.org/10.2140/ant.2015.9.2167}{\emph{An averaged form of Chowla's conjecture}},
+Algebra \& Number Theory \textbf{9} (2015), no.~9, 2167--2196.
+Corrected text, \href{https://arxiv.org/pdf/1503.05121v3}{arXiv:1503.05121v3},
+Theorem~1.7 and (1.12).
+
+\bibitem{OpenAI}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026}{\emph{Ordinary two-point correlations of multiplicative functions}},
+preprint, 2026.
+
+\bibitem{Pouly}
+B.~Pouly,
+\emph{Polynomial phases in ordinary two-point correlations of multiplicative functions},
+preprint, 2026,
+\href{https://hexagonmath.org/pdf/2611.01205v1}{Hexagon 2611.01205}.
+
+\bibitem{Sarnak}
+P.~Sarnak,
+\href{https://publications.ias.edu/sarnak/paper/506}{\emph{Three lectures on the M\"obius function, randomness and dynamics}},
+lecture notes, 2011.
+
+\bibitem{Tao}
+T.~Tao,
+\href{https://doi.org/10.1017/fmp.2016.6}{\emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations}},
+Forum Math. Pi \textbf{4} (2016), e8, 36~pp.
+
+\bibitem{TT}
+T.~Tao and J.~Ter\"av\"ainen,
+\href{https://doi.org/10.1215/00127094-2019-0002}{\emph{The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures}},
+Duke Math. J. \textbf{168} (2019), no.~11, 1977--2027.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\emph{Polynomial twists of two-point Chowla correlations and M\"obius disjointness for continuous skew products},
+Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25114875}{doi:10.5281/zenodo.25114875}.
+
+\end{thebibliography}
+\end{document}

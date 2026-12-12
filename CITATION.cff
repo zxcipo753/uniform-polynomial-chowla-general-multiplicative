@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by Peiwei Wu and Qian Peng when using these results or the accompanying code."
+title: "Uniform Polynomial Twists of Two-Point Multiplicative Correlations, Quantitative Affine-Form Decay, and Disjointness for Continuous Skew Products"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: "qianpeng@student.unimelb.edu.au"
+contact:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/zxcipo753/uniform-polynomial-chowla-general-multiplicative"
+license: "CC-BY-4.0"
+preferred-citation:
+  type: article
+  title: "Uniform Polynomial Twists of Two-Point Multiplicative Correlations, Quantitative Affine-Form Decay, and Disjointness for Continuous Skew Products"
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: "qianpeng@student.unimelb.edu.au"
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/zxcipo753/uniform-polynomial-chowla-general-multiplicative"
